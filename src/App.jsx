@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import Collections from './components/Collections';
 import FeaturedProducts from './components/FeaturedProducts';
+import Philosophy from './components/Philosophy';
 import QuickViewModal from './components/QuickViewModal';
 import BagDrawer from './components/BagDrawer';
 import { HeroSeasonalAtmosphere } from './components/SeasonalDecor';
@@ -144,6 +145,10 @@ export default function App() {
     setActiveNav(navId);
     if (navId === 'collections') {
       scrollToCollections();
+    } else if (navId === 'atelier') {
+      document
+        .getElementById('philosophy')
+        ?.scrollIntoView({ behavior: 'smooth' });
     } else if (navId === 'couture') {
       scrollToFeatured();
     } else {
@@ -239,19 +244,26 @@ export default function App() {
           countsByCollection={countsByCollection}
         />
 
-        <FeaturedProducts
-          products={filteredProducts}
-          wishlistIds={wishlistIds}
-          onToggleWishlist={handleToggleWishlist}
-          onAddToBag={handleAddToBag}
-          onQuickView={(product, colorIndex) =>
-            setQuickViewState({ product, colorIndex })
-          }
-          searchQuery={searchQuery}
-          onClearSearch={() => setSearchQuery('')}
-          activeCollectionName={activeCollectionObj?.name ?? null}
-          onClearCollection={() => setActiveCollection(null)}
-        />
+        <div className="featured-to-philosophy-stack">
+          <FeaturedProducts
+            products={filteredProducts}
+            wishlistIds={wishlistIds}
+            onToggleWishlist={handleToggleWishlist}
+            onAddToBag={handleAddToBag}
+            onQuickView={(product, colorIndex) =>
+              setQuickViewState({ product, colorIndex })
+            }
+            searchQuery={searchQuery}
+            onClearSearch={() => setSearchQuery('')}
+            activeCollectionName={activeCollectionObj?.name ?? null}
+            onClearCollection={() => setActiveCollection(null)}
+          />
+
+          <Philosophy
+            onExploreCollection={scrollToFeatured}
+            onExploreAtelier={scrollToCollections}
+          />
+        </div>
       </main>
 
       <QuickViewModal
