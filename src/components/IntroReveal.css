@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Maison Elan — Minimalist Black & White Swipe-Down Reveal Slider
+   Pure #000000 background · Pure #FFFFFF Parisienne script wordmark
+   ========================================================================== */
+
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: #000000;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  transition: transform 1100ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Swipe down to reveal the atelier background image */
+.intro-curtain.is-swiping {
+  transform: translate3d(0, 100%, 0);
+  pointer-events: none;
+}
+
+.intro-curtain-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-inline: var(--gutter);
+  transition: opacity 320ms var(--ease-atelier),
+    transform 440ms var(--ease-atelier);
+}
+
+.intro-curtain.is-swiping .intro-curtain-inner {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+
+.intro-wordmark-mask {
+  overflow: hidden;
+  padding-block: 0.25em;
+  padding-inline: 0.35em;
+}
+
+.intro-wordmark {
+  display: inline-block;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 9.5vw, 7.6rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  text-transform: none;
+  color: #FFFFFF;
+  opacity: 0;
+  transform: translate3d(0, -56px, 0);
+}
+
+.intro-wordmark.is-font-ready {
+  animation: intro-wordmark-drop 850ms cubic-bezier(0.22, 1, 0.36, 1) 80ms forwards;
+}
+
+@keyframes intro-wordmark-drop {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-curtain {
+    transition: opacity 400ms linear;
+  }
+
+  .intro-curtain.is-swiping {
+    transform: none;
+    opacity: 0;
+  }
+
+  .intro-wordmark {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

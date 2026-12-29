@@ -1,0 +1,498 @@
+/* ==========================================================================
+   Maison Elan — Collections Section
+   Top: Un-inverted recessed trapezoid cutout framing "Collections"
+   Body: 4-column hairline-divided editorial cards with smooth top-to-bottom
+         curtain wipe hover reveal (inspired by reference video)
+   ========================================================================== */
+
+.collections-section {
+  --tab-height: clamp(3.6rem, 5.4vw, 4.75rem);
+  --tab-width: clamp(18rem, 34vw, 28rem);
+  --collections-scroll: 0;
+
+  position: relative;
+  z-index: 6;
+  margin-block-start: calc(-1 * var(--tab-height));
+  scroll-margin-block-start: var(--header-height);
+  color: var(--color-umber);
+  filter: drop-shadow(0 -18px 36px rgba(43, 26, 18, 0.34));
+}
+
+@media (min-width: 1080px) {
+  .collections-section {
+    position: sticky;
+    inset-block-start: 0;
+    min-block-size: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .collections-section {
+    view-timeline-name: --collections-cover;
+    view-timeline-axis: block;
+  }
+}
+
+/* Top Recessed Trapezoid Cutout Bar */
+.collections-tab-rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr var(--tab-width) 1fr;
+  align-items: stretch;
+  block-size: var(--tab-height);
+  pointer-events: none;
+}
+
+.collections-shelf {
+  block-size: 100%;
+  background-color: var(--color-ivory);
+  border-block-start: 1.4px solid rgba(174, 108, 55, 0.55);
+}
+
+.collections-tab {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block-end: 0.35rem;
+  pointer-events: auto;
+}
+
+.collections-tab-svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: calc(100% + 1px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.collections-tab-fill {
+  fill: var(--color-ivory);
+}
+
+.collections-tab-stroke {
+  fill: none;
+  stroke: rgba(174, 108, 55, 0.55);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.collections-tab-heading {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--color-ivory);
+  text-shadow: 0 2px 16px rgba(43, 26, 18, 0.9);
+}
+
+/* Main Collections Gallery Body */
+.collections-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--color-ivory);
+  padding-block: clamp(2.25rem, 4.5vw, 3.75rem) clamp(2.75rem, 5vw, 4.25rem);
+  overflow: hidden;
+}
+
+.collections-parallax-content {
+  transform: scale(calc(1 - var(--collections-scroll) * 0.04))
+    translate3d(0, calc(var(--collections-scroll) * -6vh), 0);
+  opacity: calc(1 - var(--collections-scroll) * 0.45);
+  will-change: transform, opacity;
+}
+
+.collections-parallax-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background-color: var(--color-umber);
+  opacity: calc(var(--collections-scroll) * 0.52);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .collections-parallax-content {
+      transform: none;
+      opacity: 1;
+      animation: collections-recede-parallax linear both;
+      animation-timeline: --featured-cover;
+      animation-range: entry 0% cover 55%;
+    }
+
+    .collections-parallax-dim {
+      opacity: 0;
+      animation: collections-dim-parallax linear both;
+      animation-timeline: --featured-cover;
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+@keyframes collections-recede-parallax {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.95) translate3d(0, -6vh, 0);
+    opacity: 0.45;
+  }
+}
+
+@keyframes collections-dim-parallax {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.52;
+  }
+}
+
+.collections-container {
+  inline-size: 100%;
+  max-inline-size: 1640px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.8vw, 2.75rem);
+}
+
+/* 4-Column Hairline-Divided Editorial Strip (Reference Video Structure) */
+.collections-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-block: 1px solid rgba(43, 26, 18, 0.14);
+}
+
+@media (min-width: 600px) {
+  .collections-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .collections-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Individual Collection Column Card */
+.collection-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  min-block-size: clamp(24rem, 34vw, 31rem);
+  padding: 1.15rem 1.25rem 1.45rem;
+  border: 0;
+  border-block-end: 1px solid rgba(43, 26, 18, 0.12);
+  background-color: var(--color-ivory);
+  color: var(--color-umber);
+  overflow: hidden;
+  cursor: pointer;
+  isolation: isolate;
+  transition: color 360ms var(--ease-atelier);
+}
+
+@media (min-width: 600px) {
+  .collection-card {
+    border-inline-end: 1px solid rgba(43, 26, 18, 0.12);
+  }
+
+  .collection-card:nth-child(2n) {
+    border-inline-end: 0;
+  }
+}
+
+@media (min-width: 1080px) {
+  .collection-card {
+    border-block-end: 0;
+    border-inline-end: 1px solid rgba(43, 26, 18, 0.12);
+  }
+
+  .collection-card:nth-child(2n) {
+    border-inline-end: 1px solid rgba(43, 26, 18, 0.12);
+  }
+
+  .collection-card:last-child {
+    border-inline-end: 0;
+  }
+}
+
+.collection-card:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+}
+
+/* ==========================================================================
+   TOP-TO-BOTTOM CURTAIN WIPE HOVER REVEAL (Exact Reference Video Effect)
+   ========================================================================== */
+.collection-hover-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--color-umber);
+  /* Clipped completely upward at rest; wipes cleanly downward on hover */
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.collection-card:hover .collection-hover-wipe,
+.collection-card:focus-visible .collection-hover-wipe,
+.collection-card[aria-pressed='true'] .collection-hover-wipe {
+  clip-path: inset(0 0 0% 0);
+}
+
+.collection-hover-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transform: scale(1.09);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.collection-card:hover .collection-hover-img,
+.collection-card:focus-visible .collection-hover-img,
+.collection-card[aria-pressed='true'] .collection-hover-img {
+  transform: scale(1);
+}
+
+.collection-hover-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(43, 26, 18, 0.54) 0%,
+    rgba(43, 26, 18, 0.22) 45%,
+    rgba(43, 26, 18, 0.88) 100%
+  );
+}
+
+/* Top Micro-Tags Row */
+.collection-card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.collection-tag-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+}
+
+.collection-tag {
+  display: inline-block;
+  padding: 0.16rem 0.42rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-umber-muted);
+  background-color: transparent;
+  border-radius: 2px;
+  transition: background-color 360ms var(--ease-atelier),
+    color 360ms var(--ease-atelier);
+}
+
+.collection-card:hover .collection-tag,
+.collection-card:focus-visible .collection-tag,
+.collection-card[aria-pressed='true'] .collection-tag {
+  background-color: var(--color-ivory);
+  color: var(--color-umber);
+}
+
+.collection-count {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ochre-dark);
+  padding: 0.18rem 0.48rem;
+  border-radius: 999px;
+  transition: color 320ms var(--ease-atelier),
+    background-color 320ms var(--ease-atelier);
+}
+
+.collection-card:hover .collection-count,
+.collection-card:focus-visible .collection-count {
+  color: var(--color-ivory);
+  background-color: rgba(43, 26, 18, 0.55);
+}
+
+.collection-card[aria-pressed='true'] .collection-count {
+  background-color: var(--color-turquoise);
+  color: var(--color-umber);
+}
+
+/* Center Resting Garment Showcase */
+.collection-stage {
+  position: relative;
+  z-index: 0;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding-block: 1.1rem;
+}
+
+.collection-figure-frame {
+  inline-size: min(13.5rem, 78%);
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #EAE1D4;
+  box-shadow: 0 14px 28px -20px rgba(43, 26, 18, 0.35);
+  transition: opacity 340ms var(--ease-atelier),
+    transform 520ms var(--ease-atelier);
+}
+
+.collection-card:hover .collection-figure-frame,
+.collection-card:focus-visible .collection-figure-frame,
+.collection-card[aria-pressed='true'] .collection-figure-frame {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.collection-figure-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Bottom Title & Explore Cue (inverts smoothly over the hover wipe) */
+.collection-card-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.collection-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.2vw, 2.15rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  color: var(--color-umber);
+  transition: color 360ms var(--ease-atelier);
+}
+
+.collection-card-desc {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--color-umber-muted);
+  transition: color 360ms var(--ease-atelier);
+}
+
+.collection-card-cta {
+  margin-block-start: 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ochre-dark);
+  transition: color 320ms var(--ease-atelier);
+}
+
+.collection-card:hover .collection-card-title,
+.collection-card:focus-visible .collection-card-title,
+.collection-card[aria-pressed='true'] .collection-card-title {
+  color: var(--color-ivory);
+}
+
+.collection-card:hover .collection-card-desc,
+.collection-card:focus-visible .collection-card-desc,
+.collection-card[aria-pressed='true'] .collection-card-desc {
+  color: rgba(245, 240, 232, 0.85);
+}
+
+.collection-card:hover .collection-card-cta,
+.collection-card:focus-visible .collection-card-cta,
+.collection-card[aria-pressed='true'] .collection-card-cta {
+  color: var(--color-turquoise);
+}
+
+.collection-card-arrow {
+  transition: transform var(--duration-base) var(--ease-atelier);
+}
+
+.collection-card:hover .collection-card-arrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .collection-card {
+      animation: collection-card-parallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+
+    .collection-card:nth-child(1) {
+      --card-parallax-y: 26px;
+    }
+
+    .collection-card:nth-child(2) {
+      --card-parallax-y: 44px;
+    }
+
+    .collection-card:nth-child(3) {
+      --card-parallax-y: 62px;
+    }
+
+    .collection-card:nth-child(4) {
+      --card-parallax-y: 80px;
+    }
+  }
+}
+
+@keyframes collection-card-parallax {
+  from {
+    transform: translate3d(0, var(--card-parallax-y, 36px), 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-card,
+  .collection-hover-wipe,
+  .collection-hover-img,
+  .collection-figure-frame,
+  .collection-tag,
+  .collection-card-title,
+  .collection-card-desc,
+  .collection-card-cta,
+  .collection-card-arrow {
+    animation: none;
+    transition: none;
+  }
+}

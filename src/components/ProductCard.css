@@ -1,0 +1,487 @@
+/* ==========================================================================
+   Maison Elan — Product Card
+   Mirrors reference card geometry with unified Maison Elan palette:
+   - Uniform warm Ivory/Ochre-tinted image frame across ALL products
+   - Top-right badge pill, hover Quick View trigger
+   - Interactive Available Colours swatches (live image switching)
+   - Product name, price, wide Deep Umber Add to bag pill + Wishlist heart
+   ========================================================================== */
+
+.product-card {
+  background-color: #FCF9F4;
+  border: 1px solid rgba(43, 26, 18, 0.09);
+  border-radius: 18px;
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  box-shadow: 0 10px 26px -20px rgba(43, 26, 18, 0.35);
+  transition: transform var(--duration-base) var(--ease-atelier),
+    border-color var(--duration-base) var(--ease-atelier),
+    box-shadow var(--duration-base) var(--ease-atelier);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(174, 108, 55, 0.38);
+  box-shadow: 0 20px 38px -22px rgba(43, 26, 18, 0.42);
+}
+
+/* Uniform Brand Background Color for ALL Product Image Frames */
+.product-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  inline-size: 100%;
+  border-radius: 13px;
+  overflow: hidden;
+  background-color: #EAE1D4;
+  isolation: isolate;
+}
+
+.product-media-btn {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.product-media-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-atelier),
+    transform 680ms var(--ease-atelier);
+}
+
+.product-media-img.is-loaded {
+  opacity: 1;
+}
+
+.product-card:hover .product-media-img {
+  transform: scale(1.045);
+}
+
+/* Subtle warm unification glaze so every garment sits inside the same brand tone */
+.product-media-glaze {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(245, 240, 232, 0.06) 0%,
+    rgba(174, 108, 55, 0.05) 100%
+  );
+  pointer-events: none;
+}
+
+/* Top-Right Badge Pill (matches reference card) */
+.product-badge {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-end: 0.55rem;
+  z-index: 2;
+  padding-block: 0.24rem;
+  padding-inline: 0.62rem;
+  border-radius: 999px;
+  background-color: rgba(245, 240, 232, 0.94);
+  border: 1px solid rgba(174, 108, 55, 0.36);
+  color: var(--color-umber);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+/* Quick View Hover Pill inside bottom of image frame */
+.product-quickview-pill {
+  position: absolute;
+  inset-block-end: 0.55rem;
+  inset-inline-start: 50%;
+  transform: translate(-50%, 6px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-block: 0.36rem;
+  padding-inline: 0.78rem;
+  border-radius: 999px;
+  background-color: rgba(43, 26, 18, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(245, 240, 232, 0.22);
+  color: var(--color-ivory);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-atelier),
+    transform var(--duration-fast) var(--ease-atelier),
+    background-color var(--duration-fast) var(--ease-atelier),
+    color var(--duration-fast) var(--ease-atelier);
+}
+
+.product-card:hover .product-quickview-pill,
+.product-quickview-pill:focus-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.product-quickview-pill:hover {
+  background-color: var(--color-turquoise);
+  border-color: var(--color-turquoise);
+  color: var(--color-umber);
+}
+
+/* Card Body */
+.product-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding-inline: 0.2rem;
+  flex: 1;
+}
+
+/* Meta + Available Colours Row */
+.product-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  min-block-size: 1.25rem;
+}
+
+.product-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.swatch-dot {
+  inline-size: 0.92rem;
+  block-size: 0.92rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid rgba(43, 26, 18, 0.28);
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--duration-fast) var(--ease-atelier),
+    border-color var(--duration-fast) var(--ease-atelier),
+    box-shadow var(--duration-fast) var(--ease-atelier);
+}
+
+.swatch-dot:hover {
+  transform: scale(1.14);
+  border-color: var(--color-turquoise);
+}
+
+.swatch-dot[aria-pressed='true'] {
+  border-color: var(--color-umber);
+  box-shadow: 0 0 0 2px #FCF9F4, 0 0 0 3.5px var(--color-ochre);
+}
+
+.product-color-label {
+  font-size: 0.66rem;
+  color: var(--color-umber-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-inline-size: 0;
+  text-align: right;
+}
+
+/* Product Name */
+.product-name {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--color-umber);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-block-size: 2.35em;
+}
+
+.product-name-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  transition: color var(--duration-fast) var(--ease-atelier);
+}
+
+.product-name-btn:hover {
+  color: var(--color-ochre-dark);
+}
+
+/* Price Row */
+.product-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-block-start: auto;
+}
+
+.product-price {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--color-umber);
+  letter-spacing: -0.01em;
+}
+
+.product-compare-price {
+  font-size: 0.76rem;
+  color: var(--color-umber-muted);
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+/* Bottom Action Row: Pill Add-to-Bag + Circular Wishlist Button */
+.product-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-inline: 0.15rem;
+  padding-block-end: 0.15rem;
+}
+
+.product-add-btn {
+  flex: 1;
+  min-inline-size: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding-block: 0.62rem;
+  padding-inline: 0.65rem;
+  border-radius: 999px;
+  background-color: var(--color-umber);
+  color: var(--color-ivory);
+  border: 1px solid var(--color-umber);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--ease-atelier),
+    border-color var(--duration-base) var(--ease-atelier),
+    color var(--duration-base) var(--ease-atelier),
+    transform var(--duration-fast) var(--ease-atelier);
+}
+
+.product-add-btn:hover {
+  background-color: var(--color-turquoise);
+  border-color: var(--color-turquoise);
+  color: var(--color-umber);
+}
+
+.product-add-btn:active {
+  transform: scale(0.98);
+}
+
+.product-add-btn.is-added {
+  background-color: var(--color-ochre);
+  border-color: var(--color-ochre);
+  color: var(--color-umber);
+}
+
+.product-wishlist-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.3rem;
+  block-size: 2.3rem;
+  border-radius: 999px;
+  background-color: #EFE9DF;
+  border: 1px solid rgba(43, 26, 18, 0.1);
+  color: var(--color-umber);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-atelier),
+    border-color var(--duration-fast) var(--ease-atelier),
+    color var(--duration-fast) var(--ease-atelier),
+    transform var(--duration-fast) var(--ease-atelier);
+}
+
+.product-wishlist-btn:hover {
+  border-color: var(--color-turquoise);
+  color: var(--color-ochre-dark);
+  background-color: rgba(31, 199, 201, 0.12);
+}
+
+.product-wishlist-btn[aria-pressed='true'] {
+  background-color: rgba(174, 108, 55, 0.16);
+  border-color: var(--color-ochre);
+  color: var(--color-ochre);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-media-img,
+  .product-quickview-pill {
+    transition: none;
+  }
+
+  .skeleton-shimmer,
+  .skeleton-block {
+    animation: none;
+  }
+
+  .card-spinner {
+    animation-duration: 1.8s;
+  }
+}
+
+/* ==========================================================================
+   Card Skeleton Shimmer & Loading Spinner
+   ========================================================================== */
+.product-card--skeleton {
+  pointer-events: none;
+  user-select: none;
+}
+
+.product-card--skeleton:hover {
+  transform: none;
+  box-shadow: 0 10px 26px -20px rgba(43, 26, 18, 0.35);
+  border-color: rgba(43, 26, 18, 0.09);
+}
+
+.product-media-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background-color: #EAE1D4;
+  overflow: hidden;
+}
+
+.product-media--skeleton {
+  display: grid;
+  place-items: center;
+  background-color: #EAE1D4;
+}
+
+.skeleton-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(234, 225, 212, 0) 20%,
+    rgba(252, 249, 244, 0.72) 48%,
+    rgba(174, 108, 55, 0.1) 56%,
+    rgba(234, 225, 212, 0) 80%
+  );
+  background-size: 220% 100%;
+  animation: maison-shimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.product-media-spinner {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  border-radius: 999px;
+  background-color: rgba(252, 249, 244, 0.82);
+  border: 1px solid rgba(174, 108, 55, 0.22);
+  box-shadow: 0 6px 18px -8px rgba(43, 26, 18, 0.24);
+}
+
+.card-spinner {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  border-radius: 999px;
+  border: 2px solid rgba(43, 26, 18, 0.16);
+  border-block-start-color: var(--color-ochre);
+  border-inline-end-color: var(--color-turquoise);
+  animation: maison-spin 800ms linear infinite;
+}
+
+.skeleton-block {
+  display: block;
+  border-radius: 999px;
+  background: linear-gradient(
+    110deg,
+    #EAE1D4 22%,
+    #F6F1E9 50%,
+    #EAE1D4 78%
+  );
+  background-size: 220% 100%;
+  animation: maison-shimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.skeleton-swatch {
+  inline-size: 0.92rem;
+  block-size: 0.92rem;
+}
+
+.skeleton-color-label {
+  inline-size: 3.8rem;
+  block-size: 0.62rem;
+}
+
+.skeleton-name-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  min-block-size: 2.1rem;
+  padding-block-start: 0.1rem;
+}
+
+.skeleton-line {
+  block-size: 0.78rem;
+}
+
+.skeleton-line--lg {
+  inline-size: 86%;
+}
+
+.skeleton-line--sm {
+  inline-size: 56%;
+}
+
+.skeleton-price {
+  inline-size: 4.1rem;
+  block-size: 0.9rem;
+}
+
+.skeleton-btn {
+  flex: 1;
+  block-size: 2.3rem;
+}
+
+.skeleton-heart {
+  flex-shrink: 0;
+  inline-size: 2.3rem;
+  block-size: 2.3rem;
+}
+
+@keyframes maison-shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes maison-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
