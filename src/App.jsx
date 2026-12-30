@@ -260,26 +260,24 @@ export default function App() {
           countsByCollection={countsByCollection}
         />
 
-        <div className="featured-to-philosophy-stack">
-          <FeaturedProducts
-            products={filteredProducts}
-            wishlistIds={wishlistIds}
-            onToggleWishlist={handleToggleWishlist}
-            onAddToBag={handleAddToBag}
-            onQuickView={(product, colorIndex) =>
-              setQuickViewState({ product, colorIndex })
-            }
-            searchQuery={searchQuery}
-            onClearSearch={() => setSearchQuery('')}
-            activeCollectionName={activeCollectionObj?.name ?? null}
-            onClearCollection={() => setActiveCollection(null)}
-          />
+        <FeaturedProducts
+          products={filteredProducts}
+          wishlistIds={wishlistIds}
+          onToggleWishlist={handleToggleWishlist}
+          onAddToBag={handleAddToBag}
+          onQuickView={(product, colorIndex) =>
+            setQuickViewState({ product, colorIndex })
+          }
+          searchQuery={searchQuery}
+          onClearSearch={() => setSearchQuery('')}
+          activeCollectionName={activeCollectionObj?.name ?? null}
+          onClearCollection={() => setActiveCollection(null)}
+        />
 
-          <Philosophy
-            onExploreCollection={scrollToFeatured}
-            onExploreAtelier={scrollToCollections}
-          />
-        </div>
+        <Philosophy
+          onExploreCollection={scrollToFeatured}
+          onExploreAtelier={scrollToCollections}
+        />
 
         <JoinMaison
           featuredBest={signatureStackProducts}

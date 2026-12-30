@@ -3,28 +3,30 @@
    Surface: Deep Umber (#2B1A12)
    Layout: Asymmetric editorial template (stepped-shoulder cards, floating
            callout pills, monumental top-right heading, closing statement + CTA)
-   Scroll Effect: "Meet Kereen Henry" sticky bottom-up curtain reveal as
-                  Featured Products scrolls upward off-screen
+   Scroll Effect: Full-Page Static Curtain Reveal —
+                  The ENTIRE Our Philosophy section stays 100% static/locked
+                  in the viewport while Featured Products scrolls up to uncover
+                  it from above and Join the Maison scrolls up to cover it
+                  from below.
    ========================================================================== */
-
-/* Shared stack wrapper so Featured Products (z:2) smoothly uncovers
-   the pinned Deep Umber Philosophy stage (z:1) underneath */
-.featured-to-philosophy-stack {
-  position: relative;
-  z-index: 7;
-  background-color: var(--color-umber);
-}
-
-@supports ((animation-timeline: view()) and (animation-range: entry)) {
-  .featured-to-philosophy-stack {
-    view-timeline-name: --featured-cover;
-    view-timeline-axis: block;
-  }
-}
 
 .philosophy-section {
   position: relative;
-  z-index: 1;
+  z-index: 7;
+  background-color: var(--color-umber);
+  color: var(--color-ivory);
+  scroll-margin-block-start: var(--header-height);
+  overflow: clip;
+}
+
+.philosophy-window-track {
+  position: relative;
+  inline-size: 100%;
+}
+
+.philosophy-static-stage {
+  position: relative;
+  inline-size: 100%;
   background-color: var(--color-umber);
   background-image:
     radial-gradient(
@@ -37,21 +39,63 @@
       rgba(31, 199, 201, 0.07) 0%,
       transparent 62%
     );
-  color: var(--color-ivory);
-  padding-block: clamp(3.5rem, 6.5vh, 5.5rem);
-  overflow: clip;
+  padding-block: clamp(3.25rem, 6vh, 5rem);
 }
 
-/* Desktop: Sticky bottom-up window reveal (exact Meet Kereen Henry scroll feel) */
-@media (min-width: 1080px) {
+/* Desktop Full-Page Static Lock:
+   The entire Philosophy page stays fixed at viewport y = 0 across the full
+   scroll window (118vh = 100vh static screen + 18vh gentle reading dwell). */
+@media (min-width: 1080px) and (min-height: 640px) {
   .philosophy-section {
-    position: sticky;
-    inset-block-end: 0;
-    min-block-size: 100svh;
+    block-size: 118vh;
+    scroll-margin-block-start: 0;
+  }
+
+  .philosophy-window-track {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+    /* Fallback driven by JS --window-y when view-timeline is unavailable */
+    transform: translate3d(0, var(--window-y, 0px), 0);
+  }
+
+  .philosophy-static-stage {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 100vh;
     display: flex;
     align-items: center;
-    padding-block-start: calc(var(--header-height) + clamp(1.5rem, 3.5vh, 3rem));
-    padding-block-end: clamp(2.5rem, 5vh, 4rem);
+    padding-block-start: calc(var(--header-height) + clamp(0.75rem, 1.8vh, 1.75rem));
+    padding-block-end: clamp(1.25rem, 2.8vh, 2.5rem);
+  }
+}
+
+/* Compositor-thread CSS Scroll-Driven Static Lock (zero jitter, 120fps):
+   At entry 0% (section top = 100vh): 100vh + (-100vh) = 0
+   At exit 100% (section top = -H):   -H + (+H = 100%) = 0
+   Entire Philosophy page stays dead-still at y = 0 for the full pass! */
+@media (min-width: 1080px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .philosophy-section {
+      view-timeline-name: --philosophy-window;
+      view-timeline-axis: block;
+    }
+
+    .philosophy-window-track {
+      animation: philosophy-static-lock linear both;
+      animation-timeline: --philosophy-window;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes philosophy-static-lock {
+  from {
+    transform: translate3d(0, -100vh, 0);
+  }
+  to {
+    transform: translate3d(0, 100%, 0);
   }
 }
 
@@ -62,7 +106,7 @@
   padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
   display: flex;
   flex-direction: column;
-  gap: clamp(2.25rem, 4.5vh, 3.75rem);
+  gap: clamp(1.5rem, 3.2vh, 2.85rem);
 }
 
 /* ==========================================================================
@@ -71,7 +115,7 @@
 .philosophy-top {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1.5rem, 3vw, 3rem);
+  gap: clamp(1.25rem, 2.8vw, 2.75rem);
   align-items: start;
 }
 
@@ -85,14 +129,14 @@
 .philosophy-intro {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.75rem;
   max-inline-size: 32rem;
 }
 
 .philosophy-eyebrow {
   display: inline-block;
   font-family: var(--font-sans);
-  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -102,9 +146,9 @@
 .philosophy-description {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  font-size: clamp(0.92rem, 1.1vw, 1.06rem);
   font-weight: 400;
-  line-height: 1.68;
+  line-height: 1.62;
   color: rgba(245, 240, 232, 0.86);
   text-wrap: pretty;
 }
@@ -124,9 +168,9 @@
 .philosophy-heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3.1rem, 6.2vw, 5.6rem);
+  font-size: clamp(2.85rem, 5.4vw, 5.2rem);
   font-weight: 400;
-  line-height: 0.98;
+  line-height: 0.96;
   letter-spacing: 0.015em;
   color: var(--color-ivory);
   text-wrap: balance;
@@ -142,7 +186,7 @@
 .philosophy-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1.75rem, 3vw, 2.5rem);
+  gap: clamp(1.5rem, 2.8vw, 2.5rem);
   align-items: end;
 }
 
@@ -154,8 +198,8 @@
 
 @media (min-width: 1080px) {
   .philosophy-grid {
-    grid-template-columns: minmax(14.5rem, 0.78fr) minmax(18rem, 1.08fr) minmax(18rem, 1.14fr);
-    gap: clamp(1.75rem, 2.8vw, 2.75rem);
+    grid-template-columns: minmax(14rem, 0.78fr) minmax(18rem, 1.08fr) minmax(18rem, 1.14fr);
+    gap: clamp(1.65rem, 2.6vw, 2.65rem);
     align-items: stretch;
   }
 }
@@ -167,12 +211,12 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .stepped-mini-card {
   position: relative;
-  padding: 1.1rem;
+  padding: 0.95rem;
   border-radius: 20px;
   background: linear-gradient(
     160deg,
@@ -182,7 +226,7 @@
   border: 1px solid rgba(174, 108, 55, 0.36);
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.7rem;
   overflow: hidden;
   transition: border-color var(--duration-base) var(--ease-atelier),
     transform var(--duration-base) var(--ease-atelier);
@@ -195,7 +239,7 @@
   inset-block-start: -1px;
   inset-inline-end: -1px;
   inline-size: 46%;
-  block-size: 1.6rem;
+  block-size: 1.5rem;
   background-color: var(--color-umber);
   border-end-start-radius: 16px;
   border-inline-start: 1px solid rgba(174, 108, 55, 0.36);
@@ -214,20 +258,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block-start: 0.35rem;
+  padding-block-start: 0.25rem;
 }
 
 .atelier-seal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 2.35rem;
-  block-size: 2.35rem;
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
   border-radius: 999px;
   background-color: var(--color-ivory);
   color: var(--color-umber);
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   border: 1.5px solid var(--color-ochre);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
@@ -236,7 +280,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-block-start: 1.35rem;
+  margin-block-start: 1.25rem;
   color: var(--color-ivory);
   transition: color var(--duration-fast) var(--ease-atelier),
     transform var(--duration-fast) var(--ease-atelier);
@@ -250,7 +294,8 @@
 .stepped-mini-media {
   position: relative;
   z-index: 1;
-  aspect-ratio: 4 / 4.2;
+  aspect-ratio: 4 / 3.6;
+  max-block-size: 30vh;
   inline-size: 100%;
   border-radius: 14px;
   overflow: hidden;
@@ -273,7 +318,7 @@
 .stepped-mini-label {
   margin: 0;
   text-align: center;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -285,7 +330,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding-block-end: 0.4rem;
+  padding-block-end: 0.38rem;
   background: transparent;
   border: 0;
   border-block-end: 1.5px solid var(--color-ochre);
@@ -320,7 +365,7 @@
 .stepped-hero-card {
   position: relative;
   inline-size: 100%;
-  min-block-size: 24rem;
+  min-block-size: clamp(19.5rem, 48vh, 29rem);
   border-radius: 22px;
   background: linear-gradient(
     145deg,
@@ -340,7 +385,7 @@
   inset-inline-end: -1px;
   z-index: 3;
   inline-size: 48%;
-  block-size: 2rem;
+  block-size: 1.85rem;
   background-color: var(--color-umber);
   border-end-start-radius: 18px;
   border-inline-start: 1px solid rgba(174, 108, 55, 0.45);
@@ -386,7 +431,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding-block: 0.4rem;
+  padding-block: 0.38rem;
   padding-inline: 0.85rem;
   border-radius: 999px;
   background-color: rgba(245, 240, 232, 0.96);
@@ -413,22 +458,22 @@
 }
 
 .craft-callout--bottom {
-  inset-block-end: 1.5rem;
+  inset-block-end: 1.4rem;
   inset-inline-start: 50%;
   transform: translateX(-50%);
 }
 
-/* Floating Circular "+" Accent Button (matches yellow + badge in template) */
+/* Floating Circular "+" Accent Button */
 .craft-plus-btn {
   position: absolute;
-  inset-block-end: 1.75rem;
+  inset-block-end: 1.65rem;
   inset-inline-end: -0.95rem;
   z-index: 5;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
+  inline-size: 2.65rem;
+  block-size: 2.65rem;
   border-radius: 999px;
   background-color: var(--color-turquoise);
   color: var(--color-umber);
@@ -461,7 +506,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: clamp(1.35rem, 2.6vh, 2rem);
+  gap: clamp(1.2rem, 2.2vh, 1.85rem);
 }
 
 @media (min-width: 720px) and (max-width: 1079px) {
@@ -483,7 +528,7 @@
 .philosophy-closing {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(1.35rem, 2.1vw, 1.95rem);
+  font-size: clamp(1.28rem, 2vw, 1.9rem);
   font-weight: 600;
   line-height: 1.28;
   letter-spacing: -0.015em;
@@ -497,14 +542,14 @@
   justify-content: center;
   vertical-align: middle;
   margin-inline: 0.35rem;
-  inline-size: 2.1rem;
-  block-size: 2.1rem;
+  inline-size: 2rem;
+  block-size: 2rem;
   border-radius: 999px;
   background-color: rgba(174, 108, 55, 0.22);
   border: 1px solid var(--color-ochre);
   color: var(--color-turquoise);
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 400;
 }
 
@@ -524,8 +569,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding-block: 0.92rem;
-  padding-inline: 2rem;
+  padding-block: 0.88rem;
+  padding-inline: 1.95rem;
   border-radius: 999px;
   background-color: var(--color-ochre);
   color: var(--color-umber);
@@ -555,8 +600,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 2.95rem;
-  block-size: 2.95rem;
+  inline-size: 2.85rem;
+  block-size: 2.85rem;
   border-radius: 999px;
   background-color: var(--color-turquoise);
   color: var(--color-umber);
@@ -578,36 +623,31 @@
 }
 
 /* ==========================================================================
-   Subtle Scroll-Driven Entrance Polish inside Philosophy (Modern Web Guidance)
+   Reduced Motion Safeguards
    ========================================================================== */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .philosophy-reveal {
-      animation: philosophy-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 5% cover 42%;
-    }
-  }
-}
-
-@keyframes philosophy-rise {
-  from {
-    transform: translate3d(0, 28px, 0);
-    opacity: 0.35;
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .philosophy-reveal,
+  .philosophy-section {
+    block-size: auto;
+  }
+
+  .philosophy-window-track {
+    position: relative;
+    inset: auto;
+    animation: none;
+    transform: none;
+  }
+
+  .philosophy-static-stage {
+    position: relative;
+    inset: auto;
+    block-size: auto;
+    padding-block: clamp(3.25rem, 6vh, 5rem);
+  }
+
   .stepped-mini-card,
   .stepped-hero-img,
   .craft-plus-btn,
   .philosophy-cta-orb {
-    animation: none;
     transition: none;
   }
 }

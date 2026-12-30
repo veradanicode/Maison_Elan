@@ -9,7 +9,8 @@
   background-color: var(--color-ivory);
   color: var(--color-umber);
   padding-block: clamp(4.25rem, 8vw, 7rem);
-  border-block-start: 1px solid rgba(174, 108, 55, 0.4);
+  border-block-start: 1px solid rgba(174, 108, 55, 0.45);
+  box-shadow: 0 -24px 48px -18px rgba(0, 0, 0, 0.46);
   scroll-margin-block-start: var(--header-height);
   overflow-x: clip;
 }
