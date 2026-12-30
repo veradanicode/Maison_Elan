@@ -5,6 +5,8 @@ import Hero from './components/Hero';
 import Collections from './components/Collections';
 import FeaturedProducts from './components/FeaturedProducts';
 import Philosophy from './components/Philosophy';
+import JoinMaison from './components/JoinMaison';
+import Footer from './components/Footer';
 import QuickViewModal from './components/QuickViewModal';
 import BagDrawer from './components/BagDrawer';
 import { HeroSeasonalAtmosphere } from './components/SeasonalDecor';
@@ -43,6 +45,14 @@ export default function App() {
     () => COLLECTIONS.find((c) => c.id === activeCollection) ?? null,
     [activeCollection]
   );
+
+  // Three signature Maison Elan bestsellers for the Join the Maison card stack
+  const signatureStackProducts = useMemo(() => {
+    const ids = ['manteau-dune-camel', 'robe-drapee-carmine', 'blouson-dune-satin'];
+    return ids
+      .map((id) => FEATURED_PRODUCTS.find((p) => p.id === id))
+      .filter(Boolean);
+  }, []);
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -139,6 +149,12 @@ export default function App() {
       }
       return next;
     });
+  }
+
+  function navigateToSection(sectionId) {
+    document
+      .getElementById(sectionId)
+      ?.scrollIntoView({ behavior: 'smooth' });
   }
 
   function handleSelectNav(navId) {
@@ -264,7 +280,19 @@ export default function App() {
             onExploreAtelier={scrollToCollections}
           />
         </div>
+
+        <JoinMaison
+          featuredBest={signatureStackProducts}
+          onQuickView={(product, colorIndex) =>
+            setQuickViewState({ product, colorIndex })
+          }
+        />
       </main>
+
+      <Footer
+        onNavigateSection={navigateToSection}
+        onSelectCollection={handleSelectCollection}
+      />
 
       <QuickViewModal
         product={quickViewState.product}
