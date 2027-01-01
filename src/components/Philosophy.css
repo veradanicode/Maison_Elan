@@ -29,7 +29,7 @@
 }
 
 .xbrand-frame {
-  --xbrand-exit: 0;
+  --xbrand-phase: 0;
 
   position: relative;
   min-block-size: clamp(34rem, 88svh, 52rem);
@@ -56,7 +56,7 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  transform: scale(1.06) translate3d(0, calc(var(--xbrand-exit) * 7%), 0);
+  transform: scale(1.06) translate3d(0, calc(var(--xbrand-phase) * 6%), 0);
   animation: xbrand-backdrop-fade 640ms var(--ease-atelier) both;
 }
 
@@ -113,8 +113,8 @@
   gap: 1rem;
   max-inline-size: 38rem;
   align-self: center;
-  transform: translate3d(0, calc(var(--xbrand-exit) * -210px), 0);
-  opacity: calc(1 - var(--xbrand-exit) * 0.72);
+  transform: translate3d(0, calc(var(--xbrand-phase) * -210px), 0);
+  opacity: calc(1 - max(var(--xbrand-phase), calc(var(--xbrand-phase) * -1)) * 0.8);
 }
 
 .xbrand-eyebrow {
@@ -155,8 +155,8 @@
   grid-template-columns: 6.2rem 1fr;
   gap: 0.95rem;
   align-items: stretch;
-  transform: translate3d(0, calc(var(--xbrand-exit) * -140px), 0);
-  opacity: calc(1 - var(--xbrand-exit) * 0.55);
+  transform: translate3d(0, calc(var(--xbrand-phase) * -145px), 0);
+  opacity: calc(1 - max(var(--xbrand-phase), calc(var(--xbrand-phase) * -1)) * 0.62);
 }
 
 @media (min-width: 960px) {
@@ -330,7 +330,7 @@
       opacity: 1;
       animation: xbrand-statement-scroll linear both;
       animation-timeline: --xbrand-stage;
-      animation-range: cover 35% exit 96%;
+      animation-range: entry 0% exit 100%;
     }
 
     .xbrand-mini-card {
@@ -338,7 +338,7 @@
       opacity: 1;
       animation: xbrand-mini-scroll linear both;
       animation-timeline: --xbrand-stage;
-      animation-range: cover 38% exit 98%;
+      animation-range: entry 0% exit 100%;
     }
 
     .xbrand-watermark {
@@ -351,41 +351,59 @@
 
 @keyframes xbrand-bg-depth {
   from {
-    transform: scale(1.08) translate3d(0, -5%, 0);
+    transform: scale(1.08) translate3d(0, -6%, 0);
   }
   to {
-    transform: scale(1.02) translate3d(0, 7%, 0);
+    transform: scale(1.02) translate3d(0, 6%, 0);
   }
 }
 
+/* Symmetric Scroll-In (0% -> 34%) -> Calm Center Dwell (34% -> 64%) -> Mirror Scroll-Out (64% -> 100%) */
 @keyframes xbrand-statement-scroll {
-  from {
+  0% {
+    transform: translate3d(0, 210px, 0);
+    opacity: 0.18;
+  }
+  34%,
+  64% {
     transform: translate3d(0, 0, 0);
     opacity: 1;
   }
-  to {
+  100% {
     transform: translate3d(0, -210px, 0);
-    opacity: 0.22;
+    opacity: 0.18;
   }
 }
 
 @keyframes xbrand-mini-scroll {
-  from {
+  0% {
+    transform: translate3d(0, 145px, 0);
+    opacity: 0.35;
+  }
+  36%,
+  66% {
     transform: translate3d(0, 0, 0);
     opacity: 1;
   }
-  to {
-    transform: translate3d(0, -140px, 0);
-    opacity: 0.42;
+  100% {
+    transform: translate3d(0, -145px, 0);
+    opacity: 0.35;
   }
 }
 
 @keyframes xbrand-watermark-depth {
-  from {
-    transform: translate3d(0, 26px, 0);
+  0% {
+    transform: translate3d(0, 38px, 0);
+    opacity: 0.45;
   }
-  to {
-    transform: translate3d(0, -12px, 0);
+  34%,
+  68% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -28px, 0);
+    opacity: 0.75;
   }
 }
 

@@ -66,15 +66,22 @@ export default function Philosophy({ onExploreCollection }) {
     const updateParallax = () => {
       rafId = 0;
       if (window.innerWidth < 960) {
-        frameEl.style.setProperty('--xbrand-exit', '0');
+        frameEl.style.setProperty('--xbrand-phase', '0');
         return;
       }
       const rect = frameEl.getBoundingClientRect();
-      const progress = Math.max(
-        0,
-        Math.min(1, -rect.top / Math.max(rect.height, 1))
-      );
-      frameEl.style.setProperty('--xbrand-exit', progress.toFixed(4));
+      const vh = window.innerHeight || 1;
+      // Normalized position across viewport: -1 (entering below) -> 0 (centered) -> +1 (exiting top)
+      const centerOffset = (vh * 0.5 - (rect.top + rect.height * 0.5)) / (vh * 0.65);
+      // Deadband around center so text rests cleanly at 0 when card is in view
+      const deadband = 0.18;
+      let phase = 0;
+      if (centerOffset > deadband) {
+        phase = Math.min(1, (centerOffset - deadband) / (1 - deadband));
+      } else if (centerOffset < -deadband) {
+        phase = Math.max(-1, (centerOffset + deadband) / (1 - deadband));
+      }
+      frameEl.style.setProperty('--xbrand-phase', phase.toFixed(4));
     };
 
     const scheduleUpdate = () => {
