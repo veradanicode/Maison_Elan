@@ -6,31 +6,36 @@
 .join-section {
   position: relative;
   z-index: 10;
+  inline-size: 100%;
+  min-block-size: 100svh;
+  display: flex;
+  align-items: center;
   background-color: var(--color-ivory);
   color: var(--color-umber);
-  padding-block: clamp(4.25rem, 8vw, 7rem);
+  padding-block-start: calc(var(--header-height) + clamp(2rem, 4vh, 3.5rem));
+  padding-block-end: clamp(3rem, 6vh, 5rem);
   border-block-start: 1px solid rgba(174, 108, 55, 0.4);
   scroll-margin-block-start: var(--header-height);
   overflow-x: clip;
   content-visibility: auto;
-  contain-intrinsic-size: auto none auto 38rem;
+  contain-intrinsic-size: auto none auto 54rem;
 }
 
 .join-container {
   inline-size: 100%;
-  max-inline-size: 1320px;
+  max-inline-size: none;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 3.5vw, 3rem);
+  padding-inline: clamp(1.5rem, 6vw, 6.5rem);
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(2.75rem, 5vw, 4.5rem);
+  gap: clamp(3rem, 5.5vw, 5.5rem);
   align-items: center;
 }
 
 @media (min-width: 960px) {
   .join-container {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: clamp(3rem, 6vw, 5.5rem);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(3.5rem, 7vw, 7rem);
   }
 }
 
@@ -47,7 +52,7 @@
 .card-stack-stage {
   position: relative;
   inline-size: 100%;
-  min-block-size: clamp(17.5rem, 32vw, 24.5rem);
+  min-block-size: clamp(19rem, 36vw, 28rem);
   display: grid;
   place-items: center;
   padding-block: 1.5rem;
@@ -55,7 +60,7 @@
 
 .stack-card {
   position: absolute;
-  inline-size: clamp(9.5rem, 18vw, 14.25rem);
+  inline-size: clamp(10rem, 19vw, 15.75rem);
   aspect-ratio: 4 / 4.85;
   padding: 0;
   border-radius: 20px;
