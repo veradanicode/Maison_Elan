@@ -83,6 +83,14 @@
   vector-effect: non-scaling-stroke;
 }
 
+.collections-tab-mask {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding-block: 0.12em 0.16em;
+  margin-block: -0.12em -0.16em;
+}
+
 .collections-tab-heading {
   position: relative;
   z-index: 2;
@@ -94,6 +102,15 @@
   letter-spacing: 0.02em;
   color: var(--color-ivory);
   text-shadow: 0 2px 16px rgba(43, 26, 18, 0.9);
+  opacity: 0;
+  transform: translate3d(0, 115%, 0);
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 480ms ease;
+}
+
+.collections-section.is-in-view .collections-tab-heading {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 /* Main Collections Gallery Body */
@@ -293,6 +310,15 @@
   justify-content: space-between;
   gap: 0.5rem;
   text-align: left;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: transform 780ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 540ms ease;
+}
+
+.collections-section.is-in-view .collection-card-top {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .collection-tag-stack {
@@ -388,6 +414,35 @@
   flex-direction: column;
   align-items: center;
   gap: 0.3rem;
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: transform 860ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 580ms ease;
+}
+
+.collections-section.is-in-view .collection-card-bottom {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.collection-card:nth-child(1) .collection-card-top,
+.collection-card:nth-child(1) .collection-card-bottom {
+  transition-delay: 80ms;
+}
+
+.collection-card:nth-child(2) .collection-card-top,
+.collection-card:nth-child(2) .collection-card-bottom {
+  transition-delay: 160ms;
+}
+
+.collection-card:nth-child(3) .collection-card-top,
+.collection-card:nth-child(3) .collection-card-bottom {
+  transition-delay: 240ms;
+}
+
+.collection-card:nth-child(4) .collection-card-top,
+.collection-card:nth-child(4) .collection-card-bottom {
+  transition-delay: 320ms;
 }
 
 .collection-card-title {
@@ -449,6 +504,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .collections-tab-heading,
+  .collection-card-top,
+  .collection-card-bottom,
   .collection-hover-wipe,
   .collection-hover-img,
   .collection-figure-frame,
@@ -459,5 +517,7 @@
   .collection-card-arrow {
     animation: none;
     transition: none;
+    opacity: 1;
+    transform: none;
   }
 }

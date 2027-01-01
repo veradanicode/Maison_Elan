@@ -171,8 +171,10 @@ export default function Philosophy({ onExploreCollection }) {
               </div>
 
               <div className="xbrand-mini-body">
-                <span className="xbrand-mini-index">{activePillar.index}</span>
-                <p className="xbrand-mini-text">{activePillar.title}</p>
+                <div key={activePillar.index} className="xbrand-mini-copy-reveal">
+                  <span className="xbrand-mini-index">{activePillar.index}</span>
+                  <p className="xbrand-mini-text">{activePillar.title}</p>
+                </div>
 
                 <div className="xbrand-mini-controls">
                   <button

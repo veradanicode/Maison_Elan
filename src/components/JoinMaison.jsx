@@ -8,6 +8,7 @@ export default function JoinMaison({ featuredBest, onQuickView }) {
   const sectionRef = useRef(null);
   const inputRef = useRef(null);
   const [isFanned, setIsFanned] = useState(false);
+  const [hasTextRevealed, setHasTextRevealed] = useState(false);
 
   const [email, setEmail] = useState('');
   const [touched, setTouched] = useState(false);
@@ -24,6 +25,7 @@ export default function JoinMaison({ featuredBest, onQuickView }) {
     const el = sectionRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
       setIsFanned(true);
+      setHasTextRevealed(true);
       return undefined;
     }
 
@@ -32,8 +34,11 @@ export default function JoinMaison({ featuredBest, onQuickView }) {
         const entry = entries.at(-1);
         if (!entry) return;
         setIsFanned(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setHasTextRevealed(true);
+        }
       },
-      { threshold: 0.3 }
+      { threshold: 0.25 }
     );
 
     observer.observe(el);
@@ -88,7 +93,7 @@ export default function JoinMaison({ featuredBest, onQuickView }) {
     <section
       ref={sectionRef}
       id="join-maison"
-      className="join-section"
+      className={`join-section${hasTextRevealed ? ' is-in-view' : ''}`}
       aria-labelledby="join-heading"
     >
       <div className="join-container">
@@ -138,10 +143,16 @@ export default function JoinMaison({ featuredBest, onQuickView }) {
 
         {/* Right: Join the Maison Newsletter Form */}
         <div className="join-form-col">
-          <span className="join-eyebrow">Private Atelier List</span>
-          <h2 id="join-heading" className="join-heading">
-            Join the Maison
-          </h2>
+          <div className="join-text-mask">
+            <span className="join-eyebrow join-mask-rise">
+              Private Atelier List
+            </span>
+          </div>
+          <div className="join-text-mask">
+            <h2 id="join-heading" className="join-heading join-mask-rise">
+              Join the Maison
+            </h2>
+          </div>
           <p className="join-copy">
             Receive early access to numbered Paris editions, seasonal lookbooks,
             and private salon invitations crafted exclusively for our community.

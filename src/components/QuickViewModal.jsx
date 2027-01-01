@@ -149,7 +149,7 @@ export default function QuickViewModal({
             />
           </div>
 
-          <div className="quickview-details">
+          <div key={product.id} className="quickview-details">
             <span className="quickview-eyebrow">
               {product.category}
               {product.badge ? ` · ${product.badge}` : ''}

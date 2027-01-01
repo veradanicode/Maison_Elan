@@ -1,28 +1,59 @@
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, Mail, Share2 } from 'lucide-react';
 import { COLLECTIONS } from '../data/collections';
 import './Footer.css';
 
 export default function Footer({ onNavigateSection, onSelectCollection }) {
+  const footerRef = useRef(null);
+  const [isInView, setIsInView] = useState(false);
+
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsInView(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   function scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   return (
-    <footer className="site-footer" aria-label="Maison Elan footer">
+    <footer
+      ref={footerRef}
+      className={`site-footer${isInView ? ' is-in-view' : ''}`}
+      aria-label="Maison Elan footer"
+    >
       <div className="footer-container">
         <div className="footer-grid">
           {/* Brand & Socials Column */}
-          <div className="footer-brand-col">
-            <a
-              href="#hero"
-              className="footer-wordmark"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTop();
-              }}
-            >
-              Maison Elan
-            </a>
+          <div className="footer-brand-col footer-reveal-col">
+            <div className="footer-wordmark-mask">
+              <a
+                href="#hero"
+                className="footer-wordmark"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToTop();
+                }}
+              >
+                Maison Elan
+              </a>
+            </div>
             <p className="footer-tagline">
               Parisian ready-to-wear and couture craftsmanship—designed to
               transcend seasons and created to be remembered.
@@ -93,7 +124,7 @@ export default function Footer({ onNavigateSection, onSelectCollection }) {
           </div>
 
           {/* Navigation Column */}
-          <nav aria-label="Footer navigation">
+          <nav className="footer-reveal-col" aria-label="Footer navigation">
             <h3 className="footer-col-title">Navigation</h3>
             <ul className="footer-list">
               <li>
@@ -145,7 +176,7 @@ export default function Footer({ onNavigateSection, onSelectCollection }) {
           </nav>
 
           {/* Collections Column */}
-          <nav aria-label="Collections">
+          <nav className="footer-reveal-col" aria-label="Collections">
             <h3 className="footer-col-title">Collections</h3>
             <ul className="footer-list">
               {COLLECTIONS.map((col) => (
@@ -163,7 +194,7 @@ export default function Footer({ onNavigateSection, onSelectCollection }) {
           </nav>
 
           {/* Customer Service Column */}
-          <div>
+          <div className="footer-reveal-col">
             <h3 className="footer-col-title">Customer Service</h3>
             <ul className="footer-list">
               <li>

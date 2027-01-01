@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { COLLECTIONS } from '../data/collections';
 import './Collections.css';
@@ -7,10 +8,35 @@ export default function Collections({
   onSelectCollection,
   countsByCollection,
 }) {
+  const sectionRef = useRef(null);
+  const [isInView, setIsInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsInView(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="collections"
-      className="collections-section"
+      className={`collections-section${isInView ? ' is-in-view' : ''}`}
       aria-labelledby="collections-heading"
     >
       {/* Un-Inverted Recessed Trapezoid Cutout — Matches Original Reference Frame */}
@@ -37,9 +63,11 @@ export default function Collections({
             />
           </svg>
 
-          <h2 id="collections-heading" className="collections-tab-heading">
-            Collections
-          </h2>
+          <div className="collections-tab-mask">
+            <h2 id="collections-heading" className="collections-tab-heading">
+              Collections
+            </h2>
+          </div>
         </div>
 
         <span
