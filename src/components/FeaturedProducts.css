@@ -12,8 +12,7 @@
   padding-block: clamp(3rem, 6vw, 5.25rem) clamp(3.5rem, 7vw, 6rem);
   border-block-start: 1px solid rgba(174, 108, 55, 0.35);
   scroll-margin-block-start: var(--header-height);
-  box-shadow: 0 -20px 44px -18px rgba(43, 26, 18, 0.28),
-    0 24px 48px -18px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 -20px 44px -18px rgba(43, 26, 18, 0.28);
 }
 
 @supports ((animation-timeline: view()) and (animation-range: entry)) {
