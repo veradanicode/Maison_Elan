@@ -39,6 +39,8 @@ const TOP_PILLARS = [
 
 export default function Philosophy({ onExploreCollection }) {
   const [pillarIdx, setPillarIdx] = useState(0);
+  const [isInView, setIsInView] = useState(false);
+  const sectionRef = useRef(null);
   const frameRef = useRef(null);
 
   const activePillar = TOP_PILLARS[pillarIdx];
@@ -46,6 +48,28 @@ export default function Philosophy({ onExploreCollection }) {
   function stepPillar(dir) {
     setPillarIdx((prev) => (prev + dir + TOP_PILLARS.length) % TOP_PILLARS.length);
   }
+
+  // Featured-Products-style masked rise reveal as Philosophy enters the viewport
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsInView(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.12 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Lightweight fallback for browsers without CSS Scroll-Driven Animations
   useEffect(() => {
@@ -66,22 +90,15 @@ export default function Philosophy({ onExploreCollection }) {
     const updateParallax = () => {
       rafId = 0;
       if (window.innerWidth < 960) {
-        frameEl.style.setProperty('--xbrand-phase', '0');
+        frameEl.style.setProperty('--xbrand-exit', '0');
         return;
       }
       const rect = frameEl.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      // Normalized position across viewport: -1 (entering below) -> 0 (centered) -> +1 (exiting top)
-      const centerOffset = (vh * 0.5 - (rect.top + rect.height * 0.5)) / (vh * 0.65);
-      // Deadband around center so text rests cleanly at 0 when card is in view
-      const deadband = 0.18;
-      let phase = 0;
-      if (centerOffset > deadband) {
-        phase = Math.min(1, (centerOffset - deadband) / (1 - deadband));
-      } else if (centerOffset < -deadband) {
-        phase = Math.max(-1, (centerOffset + deadband) / (1 - deadband));
-      }
-      frameEl.style.setProperty('--xbrand-phase', phase.toFixed(4));
+      const progress = Math.max(
+        0,
+        Math.min(1, -rect.top / Math.max(rect.height, 1))
+      );
+      frameEl.style.setProperty('--xbrand-exit', progress.toFixed(4));
     };
 
     const scheduleUpdate = () => {
@@ -102,40 +119,44 @@ export default function Philosophy({ onExploreCollection }) {
 
   return (
     <section
+      ref={sectionRef}
       id="philosophy"
-      className="philosophy-section"
+      className={`philosophy-section${isInView ? ' is-in-view' : ''}`}
       aria-labelledby="philosophy-heading"
     >
-      <div className="xbrand-hero-shell">
-        <div ref={frameRef} className="xbrand-frame">
-          {/* Full-Bleed Sculptural Atelier Backdrop (slow depth parallax) */}
-          <div className="xbrand-backdrop" aria-hidden="true">
-            <img
-              key={activePillar.index}
-              src={activePillar.backdrop}
-              alt=""
-              width={1280}
-              height={720}
-              loading="lazy"
-              decoding="async"
-              className="xbrand-backdrop-img"
-              style={{ objectPosition: activePillar.backdropPos }}
-            />
-            <span className="xbrand-backdrop-scrim" />
-          </div>
+      <div ref={frameRef} className="xbrand-frame">
+        {/* Full-Bleed Sculptural Atelier Backdrop (slow depth parallax) */}
+        <div className="xbrand-backdrop" aria-hidden="true">
+          <img
+            key={activePillar.index}
+            src={activePillar.backdrop}
+            alt=""
+            width={1280}
+            height={720}
+            loading="lazy"
+            decoding="async"
+            className="xbrand-backdrop-img"
+            style={{ objectPosition: activePillar.backdropPos }}
+          />
+          <span className="xbrand-backdrop-scrim" />
+        </div>
 
-          {/* Left Statement & Right Floating Preview Card (X-Brand Fast Scroll Glide) */}
-          <div className="xbrand-inner-grid">
-            <div className="xbrand-statement-col">
-              <span className="xbrand-eyebrow">Our Philosophy</span>
-              <p className="xbrand-statement">
-                &ldquo;True elegance is never loud. It lives in the details, the
-                craftsmanship and the confidence of wearing something that feels
-                entirely your own.&rdquo;
-              </p>
+        {/* Left Statement & Right Floating Preview Card */}
+        <div className="xbrand-inner-grid">
+          <div className="xbrand-statement-col">
+            <div className="xbrand-mask">
+              <span className="xbrand-eyebrow xbrand-rise">Our Philosophy</span>
             </div>
 
-            {/* Right Floating Smoked-Umber Mini Showcase Card (01 + < >) */}
+            <p className="xbrand-statement xbrand-rise-soft">
+              &ldquo;True elegance is never loud. It lives in the details, the
+              craftsmanship and the confidence of wearing something that feels
+              entirely your own.&rdquo;
+            </p>
+          </div>
+
+          {/* Right Floating Smoked-Umber Mini Showcase Card (01 + < >) */}
+          <div className="xbrand-mini-card-wrap">
             <div className="xbrand-mini-card">
               <div className="xbrand-mini-thumb">
                 <img
@@ -174,18 +195,20 @@ export default function Philosophy({ onExploreCollection }) {
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Bottom Recessed Curved Corner Tab + Monumental Watermark */}
-          <div className="xbrand-bottom-rail">
-            <button
-              type="button"
-              className="xbrand-corner-tab"
-              onClick={onExploreCollection}
-            >
-              <span className="xbrand-corner-mark">Paris · Atelier</span>
-              <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
-            </button>
+        {/* Bottom Recessed Curved Corner Tab + Masked Monumental Watermark */}
+        <div className="xbrand-bottom-rail">
+          <button
+            type="button"
+            className="xbrand-corner-tab"
+            onClick={onExploreCollection}
+          >
+            <span className="xbrand-corner-mark">Paris · Atelier</span>
+            <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
+          </button>
 
+          <div className="xbrand-watermark-mask">
             <h2 id="philosophy-heading" className="xbrand-watermark">
               The Art of Elegance.
             </h2>

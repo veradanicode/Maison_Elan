@@ -1,47 +1,45 @@
 /* ==========================================================================
-   Maison Elan — Our Philosophy Section (Single X-Brand Showcase & Scroll Effect)
-   Matches k.mp4 (00:02.4–00:04.4):
-   - Full-bleed rounded Deep Umber (#2B1A12) architectural frame
-   - Left bold Philosophy statement + Right floating smoked-umber "01" card
-   - Bottom-left curved Ivory corner tab + monumental bottom watermark
-   - Compositor-only multi-speed scroll parallax: statement & "01" card glide
-     swiftly upward as you scroll past while the backdrop drifts with depth
-     and the monumental title remains anchored along the lower rim.
+   Maison Elan — Our Philosophy Section (Full-Width X-Brand Showcase)
+   - Spans 100% viewport width edge-to-edge
+   - Featured-Products-style scroll-in reveal: covers receding Featured Products
+     with elevated top shadow + baseline-masked rise for headings & copy
+   - Smooth X-Brand scroll-out parallax as you scroll into Join the Maison
    ========================================================================== */
 
 .philosophy-section {
   position: relative;
-  z-index: 8;
-  background-color: var(--color-ivory);
-  color: var(--color-umber);
-  padding-block: clamp(1.25rem, 2.8vw, 2.5rem) clamp(2rem, 3.8vw, 3.25rem);
+  z-index: 9;
+  inline-size: 100%;
+  background-color: var(--color-umber);
+  color: var(--color-ivory);
+  border-block-start: 1px solid rgba(174, 108, 55, 0.42);
+  box-shadow: 0 -24px 48px -18px rgba(43, 26, 18, 0.36);
   scroll-margin-block-start: var(--header-height);
-  overflow-x: clip;
+  overflow: clip;
   content-visibility: auto;
-  contain-intrinsic-size: auto none auto 52rem;
+  contain-intrinsic-size: auto none auto 54rem;
 }
 
-.xbrand-hero-shell {
-  inline-size: 100%;
-  max-inline-size: 1560px;
-  margin-inline: auto;
-  padding-inline: clamp(0.85rem, 2vw, 1.75rem);
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .philosophy-section {
+    view-timeline-name: --philosophy-cover;
+    view-timeline-axis: block;
+  }
 }
 
 .xbrand-frame {
-  --xbrand-phase: 0;
+  --xbrand-exit: 0;
 
   position: relative;
-  min-block-size: clamp(34rem, 88svh, 52rem);
-  border-radius: clamp(20px, 2.2vw, 30px);
+  inline-size: 100%;
+  min-block-size: clamp(36rem, 94svh, 58rem);
   background-color: var(--color-umber);
   color: var(--color-ivory);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border: 1px solid rgba(174, 108, 55, 0.34);
-  box-shadow: 0 28px 64px -26px rgba(43, 26, 18, 0.45);
+  padding-block-start: var(--header-height);
   contain: layout style paint;
 }
 
@@ -56,7 +54,7 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  transform: scale(1.06) translate3d(0, calc(var(--xbrand-phase) * 6%), 0);
+  transform: scale(1.06) translate3d(0, calc(var(--xbrand-exit) * 6%), 0);
   animation: xbrand-backdrop-fade 640ms var(--ease-atelier) both;
 }
 
@@ -86,17 +84,20 @@
     );
 }
 
-/* Foreground Grid inside Rounded Frame */
+/* Foreground Grid inside Full-Width Frame */
 .xbrand-inner-grid {
   position: relative;
   z-index: 2;
   flex: 1;
+  inline-size: 100%;
+  max-inline-size: 1540px;
+  margin-inline: auto;
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
   gap: clamp(2rem, 4vw, 3.5rem);
-  padding-block: clamp(2.5rem, 6vh, 4.5rem) clamp(1.5rem, 3vh, 2.5rem);
-  padding-inline: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(2rem, 5vh, 4rem) clamp(1.5rem, 3vh, 2.5rem);
+  padding-inline: clamp(1.5rem, 4.5vw, 4.5rem);
 }
 
 @media (min-width: 960px) {
@@ -113,11 +114,19 @@
   gap: 1rem;
   max-inline-size: 38rem;
   align-self: center;
-  transform: translate3d(0, calc(var(--xbrand-phase) * -210px), 0);
-  opacity: calc(1 - max(var(--xbrand-phase), calc(var(--xbrand-phase) * -1)) * 0.8);
+  transform: translate3d(0, calc(var(--xbrand-exit) * -190px), 0);
+  opacity: calc(1 - var(--xbrand-exit) * 0.72);
+}
+
+/* Featured-Products-style Masked Baseline Rise on Scroll-In */
+.xbrand-mask {
+  overflow: hidden;
+  padding-block: 0.1em 0.14em;
+  margin-block: -0.1em -0.14em;
 }
 
 .xbrand-eyebrow {
+  display: inline-block;
   font-family: var(--font-sans);
   font-size: clamp(0.84rem, 1.08vw, 0.98rem);
   font-weight: 800;
@@ -126,10 +135,22 @@
   color: var(--color-ochre);
 }
 
+.xbrand-rise {
+  opacity: 0;
+  transform: translate3d(0, 118%, 0);
+  transition: transform 860ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 460ms ease;
+}
+
+.philosophy-section.is-in-view .xbrand-rise {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 .xbrand-statement {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(1.38rem, 2.55vw, 2.35rem);
+  font-size: clamp(1.38rem, 2.55vw, 2.4rem);
   font-weight: 500;
   line-height: 1.26;
   letter-spacing: -0.02em;
@@ -138,10 +159,34 @@
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
 }
 
+.xbrand-rise-soft {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: transform 920ms cubic-bezier(0.16, 1, 0.3, 1) 110ms,
+    opacity 560ms ease 110ms;
+}
+
+.philosophy-section.is-in-view .xbrand-rise-soft {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 /* Right Floating Smoked-Umber Mini Showcase Card (01 + < >) */
-.xbrand-mini-card {
+.xbrand-mini-card-wrap {
   justify-self: start;
-  inline-size: min(100%, 24rem);
+  inline-size: min(100%, 24.5rem);
+  transform: translate3d(0, calc(var(--xbrand-exit) * -130px), 0);
+  opacity: calc(1 - var(--xbrand-exit) * 0.55);
+}
+
+@media (min-width: 960px) {
+  .xbrand-mini-card-wrap {
+    justify-self: end;
+  }
+}
+
+.xbrand-mini-card {
+  inline-size: 100%;
   padding: 0.72rem;
   border-radius: 18px;
   background: linear-gradient(
@@ -155,14 +200,15 @@
   grid-template-columns: 6.2rem 1fr;
   gap: 0.95rem;
   align-items: stretch;
-  transform: translate3d(0, calc(var(--xbrand-phase) * -145px), 0);
-  opacity: calc(1 - max(var(--xbrand-phase), calc(var(--xbrand-phase) * -1)) * 0.62);
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition: transform 940ms cubic-bezier(0.16, 1, 0.3, 1) 220ms,
+    opacity 600ms ease 220ms;
 }
 
-@media (min-width: 960px) {
-  .xbrand-mini-card {
-    justify-self: end;
-  }
+.philosophy-section.is-in-view .xbrand-mini-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .xbrand-mini-thumb {
@@ -238,25 +284,26 @@
   outline: var(--focus-ring-dark);
 }
 
-/* Bottom Rail: Recessed Curved Corner Tab + Monumental Watermark Heading */
+/* Bottom Rail: Recessed Curved Corner Tab + Monumental Masked Watermark */
 .xbrand-bottom-rail {
   position: relative;
   z-index: 2;
+  inline-size: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem;
-  padding-inline-end: clamp(1.25rem, 3.5vw, 3.5rem);
+  padding-inline-end: clamp(1.5rem, 4.5vw, 4.5rem);
 }
 
-/* Curved bottom-left Ivory cutout tab matching X-Brand silhouette */
+/* Curved bottom-left Ivory cutout tab flush against full-width left edge */
 .xbrand-corner-tab {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding-block: 0.78rem 0.68rem;
-  padding-inline: 1.4rem 1.75rem;
+  padding-block: 0.82rem 0.72rem;
+  padding-inline: clamp(1.35rem, 2.5vw, 2.25rem) 1.85rem;
   background-color: var(--color-ivory);
   color: var(--color-umber);
   border: 0;
@@ -277,17 +324,33 @@
   text-transform: uppercase;
 }
 
+/* Exact Featured-Products-style masked baseline rise for monumental display title */
+.xbrand-watermark-mask {
+  overflow: hidden;
+  padding-block: 0.14em 0.2em;
+  margin-block: -0.14em 0;
+}
+
 .xbrand-watermark {
-  margin: 0 0 -0.14em;
+  margin: 0;
   padding-inline-end: 0.08em;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 7.6vw, 6.8rem);
+  font-size: clamp(2.6rem, 7.2vw, 6.6rem);
   font-weight: 400;
-  line-height: 0.94;
+  line-height: 0.96;
   letter-spacing: 0.015em;
-  color: rgba(245, 240, 232, 0.9);
+  color: rgba(245, 240, 232, 0.92);
   text-align: right;
   white-space: nowrap;
+  opacity: 0;
+  transform: translate3d(0, 118%, 0);
+  transition: transform 960ms cubic-bezier(0.16, 1, 0.3, 1) 180ms,
+    opacity 520ms ease 180ms;
+}
+
+.philosophy-section.is-in-view .xbrand-watermark {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 @media (max-width: 720px) {
@@ -297,17 +360,18 @@
     padding-inline-end: 0;
   }
 
-  .xbrand-watermark {
+  .xbrand-watermark-mask {
     padding-inline: 1.5rem;
-    margin-block-end: 0;
+  }
+
+  .xbrand-watermark {
     white-space: normal;
     text-align: left;
   }
 }
 
 /* ==========================================================================
-   X-Brand Multi-Speed Scroll-Driven Transition (k.mp4 00:03.7–00:04.4)
-   100% Compositor-Only (transform + opacity only, zero scroll lag!)
+   X-Brand Scroll-Out Parallax (Compositor-Only, Zero Scroll Lag)
    ========================================================================== */
 @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
@@ -328,89 +392,59 @@
     .xbrand-statement-col {
       transform: none;
       opacity: 1;
-      animation: xbrand-statement-scroll linear both;
+      animation: xbrand-statement-exit linear both;
       animation-timeline: --xbrand-stage;
-      animation-range: entry 0% exit 100%;
+      animation-range: cover 55% exit 100%;
     }
 
-    .xbrand-mini-card {
+    .xbrand-mini-card-wrap {
       transform: none;
       opacity: 1;
-      animation: xbrand-mini-scroll linear both;
+      animation: xbrand-mini-exit linear both;
       animation-timeline: --xbrand-stage;
-      animation-range: entry 0% exit 100%;
-    }
-
-    .xbrand-watermark {
-      animation: xbrand-watermark-depth linear both;
-      animation-timeline: --xbrand-stage;
-      animation-range: entry 0% exit 100%;
+      animation-range: cover 58% exit 100%;
     }
   }
 }
 
 @keyframes xbrand-bg-depth {
   from {
-    transform: scale(1.08) translate3d(0, -6%, 0);
+    transform: scale(1.08) translate3d(0, -5%, 0);
   }
   to {
     transform: scale(1.02) translate3d(0, 6%, 0);
   }
 }
 
-/* Symmetric Scroll-In (0% -> 34%) -> Calm Center Dwell (34% -> 64%) -> Mirror Scroll-Out (64% -> 100%) */
-@keyframes xbrand-statement-scroll {
-  0% {
-    transform: translate3d(0, 210px, 0);
-    opacity: 0.18;
-  }
-  34%,
-  64% {
+@keyframes xbrand-statement-exit {
+  from {
     transform: translate3d(0, 0, 0);
     opacity: 1;
   }
-  100% {
-    transform: translate3d(0, -210px, 0);
-    opacity: 0.18;
+  to {
+    transform: translate3d(0, -190px, 0);
+    opacity: 0.22;
   }
 }
 
-@keyframes xbrand-mini-scroll {
-  0% {
-    transform: translate3d(0, 145px, 0);
-    opacity: 0.35;
-  }
-  36%,
-  66% {
+@keyframes xbrand-mini-exit {
+  from {
     transform: translate3d(0, 0, 0);
     opacity: 1;
   }
-  100% {
-    transform: translate3d(0, -145px, 0);
-    opacity: 0.35;
-  }
-}
-
-@keyframes xbrand-watermark-depth {
-  0% {
-    transform: translate3d(0, 38px, 0);
-    opacity: 0.45;
-  }
-  34%,
-  68% {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(0, -28px, 0);
-    opacity: 0.75;
+  to {
+    transform: translate3d(0, -130px, 0);
+    opacity: 0.42;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .xbrand-backdrop-img,
   .xbrand-statement-col,
+  .xbrand-mini-card-wrap,
   .xbrand-mini-card,
+  .xbrand-rise,
+  .xbrand-rise-soft,
   .xbrand-watermark {
     animation: none;
     transition: none;

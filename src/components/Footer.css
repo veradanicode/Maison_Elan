@@ -5,7 +5,7 @@
 
 .site-footer {
   position: relative;
-  z-index: 8;
+  z-index: 10;
   background-color: var(--color-umber);
   color: var(--color-ivory);
   border-block-start: 1px solid rgba(174, 108, 55, 0.45);

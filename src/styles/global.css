@@ -93,6 +93,6 @@ a {
 
 @supports ((animation-timeline: view()) and (animation-range: entry)) {
   .parallax-main {
-    timeline-scope: --collections-cover, --featured-cover;
+    timeline-scope: --collections-cover, --featured-cover, --philosophy-cover;
   }
 }

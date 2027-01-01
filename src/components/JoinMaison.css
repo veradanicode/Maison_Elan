@@ -5,7 +5,7 @@
 
 .join-section {
   position: relative;
-  z-index: 8;
+  z-index: 10;
   background-color: var(--color-ivory);
   color: var(--color-umber);
   padding-block: clamp(4.25rem, 8vw, 7rem);

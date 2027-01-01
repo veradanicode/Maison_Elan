@@ -29,6 +29,28 @@
   padding-inline: clamp(1rem, 2.8vw, 2.75rem);
 }
 
+/* Gentle recede depth as full-width Philosophy scrolls smoothly over Featured Products */
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .featured-container {
+      animation: featured-recede-parallax linear both;
+      animation-timeline: --philosophy-cover;
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+@keyframes featured-recede-parallax {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.97) translate3d(0, -4vh, 0);
+    opacity: 0.58;
+  }
+}
+
 .featured-header {
   display: flex;
   flex-direction: column;
