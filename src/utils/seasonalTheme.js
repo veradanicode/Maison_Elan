@@ -21,7 +21,7 @@ export function getActiveSeason(date = new Date()) {
     return 'christmas';
   }
 
-  // December 31 – January 3: New Year Champagne Sparkle
+  // December 31 – January 3: Haute Couture New Year
   if ((month === 12 && day === 31) || (month === 1 && day <= 3)) {
     return 'newyear';
   }
@@ -32,4 +32,13 @@ export function getActiveSeason(date = new Date()) {
   }
 
   return 'none';
+}
+
+/**
+ * Returns the celebratory New Year number (e.g., on Dec 31 returns next year;
+ * on Jan 1–3 returns the current year).
+ */
+export function getNewYearNumber(date = new Date()) {
+  const month = date.getMonth() + 1;
+  return month >= 11 ? date.getFullYear() + 1 : date.getFullYear();
 }

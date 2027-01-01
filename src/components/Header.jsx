@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/heroLooks';
-import { ChristmasCap } from './SeasonalDecor';
+import { ChristmasCap, NewYearHallmark } from './SeasonalDecor';
 import './Header.css';
 
 export default function Header({
@@ -182,6 +182,11 @@ export default function Header({
                   </span>
                   aison Elan
                 </>
+              ) : season === 'newyear' ? (
+                <span className="nav-logo-ny-wrap">
+                  <span>Maison Elan</span>
+                  <NewYearHallmark />
+                </span>
               ) : (
                 'Maison Elan'
               )}
