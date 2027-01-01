@@ -43,7 +43,6 @@
   object-position: 56% 46%;
   transform: scale(calc(1 + var(--hero-scroll) * 0.09))
     translate3d(0, calc(var(--hero-scroll) * -5%), 0);
-  will-change: transform;
 }
 
 @media (max-width: 900px) {
@@ -71,7 +70,6 @@
   flex-direction: column;
   transform: translate3d(0, calc(var(--hero-scroll) * -12vh), 0);
   opacity: calc(1 - var(--hero-scroll) * 0.82);
-  will-change: transform, opacity;
 }
 
 /* Native CSS Scroll-Driven Parallax (Modern Web Guidance) */

@@ -114,6 +114,7 @@ export default function JoinMaison({ featuredBest, onQuickView }) {
                     width={360}
                     height={440}
                     loading="lazy"
+                    decoding="async"
                     className="stack-card-img"
                     style={{
                       objectPosition: primaryColor.objectPosition || '50% 40%',

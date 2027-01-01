@@ -23,9 +23,7 @@
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(14, 9, 6, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background-color: rgba(14, 9, 6, 0.94);
   border-block-end-color: rgba(174, 108, 55, 0.28);
 }
 
@@ -251,9 +249,7 @@
 /* Search Panel */
 .header-search-panel {
   border-block-start: 1px solid rgba(174, 108, 55, 0.25);
-  background-color: rgba(14, 9, 6, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background-color: rgba(14, 9, 6, 0.97);
   padding-block: 0.9rem;
 }
 

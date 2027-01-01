@@ -15,7 +15,6 @@
   margin-block-start: calc(-1 * var(--tab-height));
   scroll-margin-block-start: var(--header-height);
   color: var(--color-umber);
-  filter: drop-shadow(0 -18px 36px rgba(43, 26, 18, 0.34));
 }
 
 @media (min-width: 1080px) {
@@ -49,6 +48,7 @@
   block-size: 100%;
   background-color: var(--color-ivory);
   border-block-start: 1.4px solid rgba(174, 108, 55, 0.55);
+  box-shadow: 0 -14px 28px -12px rgba(43, 26, 18, 0.34);
 }
 
 .collections-tab {
@@ -69,6 +69,7 @@
   block-size: calc(100% + 1px);
   overflow: visible;
   pointer-events: none;
+  filter: drop-shadow(0 -6px 12px rgba(43, 26, 18, 0.28));
 }
 
 .collections-tab-fill {
@@ -111,7 +112,6 @@
   transform: scale(calc(1 - var(--collections-scroll) * 0.04))
     translate3d(0, calc(var(--collections-scroll) * -6vh), 0);
   opacity: calc(1 - var(--collections-scroll) * 0.45);
-  will-change: transform, opacity;
 }
 
 .collections-parallax-dim {
@@ -204,6 +204,7 @@
   overflow: hidden;
   cursor: pointer;
   isolation: isolate;
+  contain: layout style paint;
   transition: color 360ms var(--ease-atelier);
 }
 
@@ -447,43 +448,7 @@
   transform: translateX(4px);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .collection-card {
-      animation: collection-card-parallax linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
-    }
-
-    .collection-card:nth-child(1) {
-      --card-parallax-y: 26px;
-    }
-
-    .collection-card:nth-child(2) {
-      --card-parallax-y: 44px;
-    }
-
-    .collection-card:nth-child(3) {
-      --card-parallax-y: 62px;
-    }
-
-    .collection-card:nth-child(4) {
-      --card-parallax-y: 80px;
-    }
-  }
-}
-
-@keyframes collection-card-parallax {
-  from {
-    transform: translate3d(0, var(--card-parallax-y, 36px), 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .collection-card,
   .collection-hover-wipe,
   .collection-hover-img,
   .collection-figure-frame,

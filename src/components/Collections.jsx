@@ -76,6 +76,8 @@ export default function Collections({
                       width={480}
                       height={640}
                       loading="lazy"
+                      decoding="async"
+                      fetchPriority="low"
                       className="collection-hover-img"
                       style={{ objectPosition: col.hoverPosition }}
                     />
@@ -105,6 +107,7 @@ export default function Collections({
                         width={420}
                         height={520}
                         loading="lazy"
+                        decoding="async"
                         className="collection-figure-img"
                         style={{ objectPosition: col.imagePosition }}
                       />

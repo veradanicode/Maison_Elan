@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Maison Elan — Seasonal Hero Decorations
+   Maison Elan — Seasonal Decorations (100% Compositor-Only Motion)
    December / Christmas: Luxury velvet Christmas cap on the M + falling frost
    New Year: Subtle golden champagne stardust
    Valentine's: Gentle silk crimson petals
@@ -11,6 +11,7 @@
   z-index: 30;
   overflow: hidden;
   pointer-events: none;
+  contain: strict;
 }
 
 /* Subtle top icy frost veil in December */
@@ -18,16 +19,16 @@
   position: absolute;
   inset-block-start: 0;
   inset-inline: 0;
-  block-size: 22%;
+  block-size: 20%;
   background: linear-gradient(
     to bottom,
-    rgba(245, 240, 232, 0.06) 0%,
-    rgba(31, 199, 201, 0.04) 45%,
+    rgba(245, 240, 232, 0.05) 0%,
+    rgba(31, 199, 201, 0.035) 45%,
     transparent 100%
   );
 }
 
-/* Individual Falling Frost / Snow Particle — visible on both dark Hero & Ivory sections */
+/* Individual Falling Frost / Snow Particle — pure transform animation (zero layout thrash) */
 .frost-particle {
   position: absolute;
   inset-block-start: -8%;
@@ -37,29 +38,31 @@
   justify-content: center;
   opacity: var(--opacity);
   color: var(--frost-color, #E8F8F9);
-  filter: drop-shadow(0 1px 4px rgba(43, 26, 18, 0.28));
-  will-change: transform;
-  animation:
-    frost-fall var(--duration) linear var(--delay) infinite,
-    frost-sway var(--sway-duration) ease-in-out var(--delay) infinite alternate;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frost-particle {
+    animation: frost-glide var(--duration) linear var(--delay) infinite;
+  }
 }
 
 .frost-dot {
   inline-size: var(--size);
   block-size: var(--size);
   border-radius: 999px;
-  background: radial-gradient(
-    circle at 35% 35%,
-    #FFFFFF 0%,
-    rgba(225, 247, 248, 0.92) 55%,
-    rgba(31, 199, 201, 0.42) 100%
-  );
+  background-color: var(--frost-color, #F5F0E8);
+  box-shadow: 0 0 6px rgba(31, 199, 201, 0.35);
 }
 
 .frost-crystal {
   inline-size: var(--size);
   block-size: var(--size);
-  animation: frost-spin var(--spin-duration) linear infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frost-crystal {
+    animation: frost-spin var(--spin-duration) linear infinite;
+  }
 }
 
 /* New Year Gold Stardust Sparkle */
@@ -73,12 +76,16 @@
   background: radial-gradient(
     circle,
     #F5F0E8 0%,
-    var(--color-ochre) 65%,
+    var(--color-ochre) 68%,
     transparent 100%
   );
   opacity: var(--opacity);
-  will-change: transform;
-  animation: sparkle-rise var(--duration) ease-in var(--delay) infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .newyear-sparkle {
+    animation: sparkle-rise var(--duration) ease-in var(--delay) infinite;
+  }
 }
 
 /* Valentine's Silk Petal */
@@ -91,10 +98,12 @@
   border-radius: 70% 30% 65% 35% / 60% 40% 60% 40%;
   background: linear-gradient(135deg, #B92630 0%, #7C141C 100%);
   opacity: var(--opacity);
-  will-change: transform;
-  animation:
-    frost-fall var(--duration) linear var(--delay) infinite,
-    frost-sway var(--sway-duration) ease-in-out var(--delay) infinite alternate;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .valentine-petal {
+    animation: frost-glide var(--duration) linear var(--delay) infinite;
+  }
 }
 
 /* Sculpted Velvet Christmas Cap perched on the "M" of the navbar Maison Elan logo */
@@ -112,25 +121,25 @@
   transform: rotate(-16deg);
   transform-origin: 45% 85%;
   pointer-events: none;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
   z-index: 4;
 }
 
-@keyframes frost-fall {
+/* Single compositor-only transform keyframe combining fall + gentle sway */
+@keyframes frost-glide {
   0% {
     transform: translate3d(0, -10vh, 0);
   }
+  25% {
+    transform: translate3d(var(--drift), 21vh, 0);
+  }
+  50% {
+    transform: translate3d(calc(var(--drift) * -0.7), 52vh, 0);
+  }
+  75% {
+    transform: translate3d(calc(var(--drift) * 0.8), 83vh, 0);
+  }
   100% {
     transform: translate3d(0, 114vh, 0);
-  }
-}
-
-@keyframes frost-sway {
-  0% {
-    margin-inline-start: calc(var(--drift) * -1);
-  }
-  100% {
-    margin-inline-start: var(--drift);
   }
 }
 
@@ -159,10 +168,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .frost-particle,
-  .frost-crystal,
   .newyear-sparkle,
   .valentine-petal {
-    animation: none;
     inset-block-start: var(--static-y, 24%);
     opacity: calc(var(--opacity) * 0.55);
   }

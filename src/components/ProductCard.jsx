@@ -56,6 +56,7 @@ export default function ProductCard({
             width={400}
             height={500}
             loading="lazy"
+            decoding="async"
             onLoad={() => setIsImageLoaded(true)}
             onError={() => setIsImageLoaded(true)}
             className={`product-media-img${isImageLoaded ? ' is-loaded' : ''}`}

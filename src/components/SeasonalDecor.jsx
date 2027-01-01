@@ -1,18 +1,17 @@
 import './SeasonalDecor.css';
 
-// Deterministic multi-depth frost particles (mix of delicate crystals & soft snow motes)
-const FROST_PARTICLES = Array.from({ length: 34 }, (_, i) => {
+// Deterministic multi-depth frost particles (lightweight compositor-only count)
+const FROST_PARTICLES = Array.from({ length: 16 }, (_, i) => {
   const isCrystal = i % 3 === 0;
-  const x = ((i * 29 + 7) % 96) + 2;
-  const size = isCrystal ? 9 + (i % 4) * 3.5 : 3 + (i % 4) * 2;
-  const duration = 9 + (i % 7) * 2.1;
-  const delay = -((i * 1.37) % 14);
-  const swayDuration = 3.2 + (i % 5) * 0.9;
-  const drift = 14 + (i % 5) * 8;
+  const x = ((i * 29 + 7) % 94) + 3;
+  const size = isCrystal ? 10 + (i % 3) * 3 : 3.5 + (i % 3) * 1.8;
+  const duration = 10 + (i % 6) * 2.2;
+  const delay = -((i * 1.67) % 14);
+  const drift = 14 + (i % 4) * 7;
   const opacity = isCrystal
     ? 0.42 + (i % 3) * 0.14
-    : 0.32 + (i % 4) * 0.14;
-  const frostColor = i % 5 === 0 ? '#C9F2F3' : '#F5F0E8';
+    : 0.34 + (i % 4) * 0.12;
+  const frostColor = i % 4 === 0 ? '#C9F2F3' : '#F5F0E8';
   const staticY = 8 + ((i * 19) % 82);
 
   return {
@@ -23,8 +22,7 @@ const FROST_PARTICLES = Array.from({ length: 34 }, (_, i) => {
       '--size': `${size}px`,
       '--duration': `${duration}s`,
       '--delay': `${delay}s`,
-      '--sway-duration': `${swayDuration}s`,
-      '--spin-duration': `${10 + (i % 6) * 3}s`,
+      '--spin-duration': `${11 + (i % 5) * 3}s`,
       '--drift': `${drift}px`,
       '--opacity': opacity,
       '--frost-color': frostColor,
@@ -112,7 +110,7 @@ export function HeroSeasonalAtmosphere({ season }) {
   if (season === 'newyear') {
     return (
       <div className="hero-seasonal-layer" aria-hidden="true">
-        {FROST_PARTICLES.slice(0, 22).map((p) => (
+        {FROST_PARTICLES.slice(0, 12).map((p) => (
           <span key={p.id} className="newyear-sparkle" style={p.style} />
         ))}
       </div>
@@ -122,7 +120,7 @@ export function HeroSeasonalAtmosphere({ season }) {
   if (season === 'valentine') {
     return (
       <div className="hero-seasonal-layer" aria-hidden="true">
-        {FROST_PARTICLES.slice(0, 18).map((p) => (
+        {FROST_PARTICLES.slice(0, 12).map((p) => (
           <span key={p.id} className="valentine-petal" style={p.style} />
         ))}
       </div>

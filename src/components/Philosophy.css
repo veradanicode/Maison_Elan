@@ -3,30 +3,14 @@
    Surface: Deep Umber (#2B1A12)
    Layout: Asymmetric editorial template (stepped-shoulder cards, floating
            callout pills, monumental top-right heading, closing statement + CTA)
-   Scroll Effect: Full-Page Static Curtain Reveal —
-                  The ENTIRE Our Philosophy section stays 100% static/locked
-                  in the viewport while Featured Products scrolls up to uncover
-                  it from above and Join the Maison scrolls up to cover it
-                  from below.
+   Motion: Clean normal-flow scroll with choreographed luxury entrance —
+           baseline-masked display rise, staggered column glide, soft image
+           settle, and left-to-right Dune Ochre hairline draw.
    ========================================================================== */
 
 .philosophy-section {
   position: relative;
-  z-index: 7;
-  background-color: var(--color-umber);
-  color: var(--color-ivory);
-  scroll-margin-block-start: var(--header-height);
-  overflow: clip;
-}
-
-.philosophy-window-track {
-  position: relative;
-  inline-size: 100%;
-}
-
-.philosophy-static-stage {
-  position: relative;
-  inline-size: 100%;
+  z-index: 8;
   background-color: var(--color-umber);
   background-image:
     radial-gradient(
@@ -39,64 +23,12 @@
       rgba(31, 199, 201, 0.07) 0%,
       transparent 62%
     );
-  padding-block: clamp(3.25rem, 6vh, 5rem);
-}
-
-/* Desktop Full-Page Static Lock:
-   The entire Philosophy page stays fixed at viewport y = 0 across the full
-   scroll window (118vh = 100vh static screen + 18vh gentle reading dwell). */
-@media (min-width: 1080px) and (min-height: 640px) {
-  .philosophy-section {
-    block-size: 118vh;
-    scroll-margin-block-start: 0;
-  }
-
-  .philosophy-window-track {
-    position: absolute;
-    inset: 0;
-    will-change: transform;
-    /* Fallback driven by JS --window-y when view-timeline is unavailable */
-    transform: translate3d(0, var(--window-y, 0px), 0);
-  }
-
-  .philosophy-static-stage {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    block-size: 100vh;
-    display: flex;
-    align-items: center;
-    padding-block-start: calc(var(--header-height) + clamp(0.75rem, 1.8vh, 1.75rem));
-    padding-block-end: clamp(1.25rem, 2.8vh, 2.5rem);
-  }
-}
-
-/* Compositor-thread CSS Scroll-Driven Static Lock (zero jitter, 120fps):
-   At entry 0% (section top = 100vh): 100vh + (-100vh) = 0
-   At exit 100% (section top = -H):   -H + (+H = 100%) = 0
-   Entire Philosophy page stays dead-still at y = 0 for the full pass! */
-@media (min-width: 1080px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .philosophy-section {
-      view-timeline-name: --philosophy-window;
-      view-timeline-axis: block;
-    }
-
-    .philosophy-window-track {
-      animation: philosophy-static-lock linear both;
-      animation-timeline: --philosophy-window;
-      animation-range: entry 0% exit 100%;
-    }
-  }
-}
-
-@keyframes philosophy-static-lock {
-  from {
-    transform: translate3d(0, -100vh, 0);
-  }
-  to {
-    transform: translate3d(0, 100%, 0);
-  }
+  color: var(--color-ivory);
+  padding-block: clamp(4.5rem, 8.5vw, 7.25rem);
+  scroll-margin-block-start: var(--header-height);
+  overflow-x: clip;
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 52rem;
 }
 
 .philosophy-container {
@@ -106,7 +38,7 @@
   padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
   display: flex;
   flex-direction: column;
-  gap: clamp(1.5rem, 3.2vh, 2.85rem);
+  gap: clamp(2.5rem, 5vw, 4.25rem);
 }
 
 /* ==========================================================================
@@ -115,7 +47,7 @@
 .philosophy-top {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1.25rem, 2.8vw, 2.75rem);
+  gap: clamp(1.5rem, 3vw, 3rem);
   align-items: start;
 }
 
@@ -129,14 +61,23 @@
 .philosophy-intro {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.9rem;
   max-inline-size: 32rem;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: transform 820ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 620ms ease;
+}
+
+.philosophy-section.is-in-view .philosophy-intro {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .philosophy-eyebrow {
   display: inline-block;
   font-family: var(--font-sans);
-  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -146,9 +87,9 @@
 .philosophy-description {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(0.92rem, 1.1vw, 1.06rem);
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
   font-weight: 400;
-  line-height: 1.62;
+  line-height: 1.68;
   color: rgba(245, 240, 232, 0.86);
   text-wrap: pretty;
 }
@@ -168,12 +109,37 @@
 .philosophy-heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.85rem, 5.4vw, 5.2rem);
+  font-size: clamp(3.1rem, 6.2vw, 5.6rem);
   font-weight: 400;
-  line-height: 0.96;
+  line-height: 1.02;
   letter-spacing: 0.015em;
   color: var(--color-ivory);
   text-wrap: balance;
+}
+
+.philosophy-heading-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.08em 0.14em;
+  margin-block: -0.08em -0.14em;
+}
+
+.philosophy-heading-inner {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 108%, 0);
+  transition: transform 940ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 540ms ease;
+  transition-delay: 80ms;
+}
+
+.philosophy-heading-line:nth-child(2) .philosophy-heading-inner {
+  transition-delay: 190ms;
+}
+
+.philosophy-section.is-in-view .philosophy-heading-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .philosophy-heading-accent {
@@ -186,7 +152,7 @@
 .philosophy-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1.5rem, 2.8vw, 2.5rem);
+  gap: clamp(1.75rem, 3vw, 2.5rem);
   align-items: end;
 }
 
@@ -198,10 +164,39 @@
 
 @media (min-width: 1080px) {
   .philosophy-grid {
-    grid-template-columns: minmax(14rem, 0.78fr) minmax(18rem, 1.08fr) minmax(18rem, 1.14fr);
-    gap: clamp(1.65rem, 2.6vw, 2.65rem);
+    grid-template-columns: minmax(14.5rem, 0.78fr) minmax(18rem, 1.08fr) minmax(18rem, 1.14fr);
+    gap: clamp(1.75rem, 2.8vw, 2.75rem);
     align-items: stretch;
   }
+}
+
+/* Smooth staggered column entrances */
+.philosophy-col-left,
+.philosophy-col-center,
+.philosophy-col-right {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 680ms ease;
+}
+
+.philosophy-col-left {
+  transition-delay: 180ms;
+}
+
+.philosophy-col-center {
+  transition-delay: 280ms;
+}
+
+.philosophy-col-right {
+  transition-delay: 380ms;
+}
+
+.philosophy-section.is-in-view .philosophy-col-left,
+.philosophy-section.is-in-view .philosophy-col-center,
+.philosophy-section.is-in-view .philosophy-col-right {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 /* --------------------------------------------------------------------------
@@ -211,12 +206,12 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 .stepped-mini-card {
   position: relative;
-  padding: 0.95rem;
+  padding: 1.1rem;
   border-radius: 20px;
   background: linear-gradient(
     160deg,
@@ -226,7 +221,7 @@
   border: 1px solid rgba(174, 108, 55, 0.36);
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.85rem;
   overflow: hidden;
   transition: border-color var(--duration-base) var(--ease-atelier),
     transform var(--duration-base) var(--ease-atelier);
@@ -239,7 +234,7 @@
   inset-block-start: -1px;
   inset-inline-end: -1px;
   inline-size: 46%;
-  block-size: 1.5rem;
+  block-size: 1.6rem;
   background-color: var(--color-umber);
   border-end-start-radius: 16px;
   border-inline-start: 1px solid rgba(174, 108, 55, 0.36);
@@ -258,20 +253,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block-start: 0.25rem;
+  padding-block-start: 0.35rem;
 }
 
 .atelier-seal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 2.2rem;
-  block-size: 2.2rem;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
   border-radius: 999px;
   background-color: var(--color-ivory);
   color: var(--color-umber);
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   border: 1.5px solid var(--color-ochre);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
@@ -280,7 +275,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-block-start: 1.25rem;
+  margin-block-start: 1.35rem;
   color: var(--color-ivory);
   transition: color var(--duration-fast) var(--ease-atelier),
     transform var(--duration-fast) var(--ease-atelier);
@@ -294,8 +289,7 @@
 .stepped-mini-media {
   position: relative;
   z-index: 1;
-  aspect-ratio: 4 / 3.6;
-  max-block-size: 30vh;
+  aspect-ratio: 4 / 4.2;
   inline-size: 100%;
   border-radius: 14px;
   overflow: hidden;
@@ -308,17 +302,23 @@
   block-size: 100%;
   object-fit: cover;
   object-position: 50% 28%;
-  transition: transform 680ms var(--ease-atelier);
+  transform: scale(1.06);
+  transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.stepped-mini-card:hover .stepped-mini-media img {
+.philosophy-section.is-in-view .stepped-mini-media img {
+  transform: scale(1);
+}
+
+.philosophy-section.is-in-view .stepped-mini-card:hover .stepped-mini-media img {
   transform: scale(1.06);
+  transition-duration: 680ms;
 }
 
 .stepped-mini-label {
   margin: 0;
   text-align: center;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -330,7 +330,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding-block-end: 0.38rem;
+  padding-block-end: 0.4rem;
   background: transparent;
   border: 0;
   border-block-end: 1.5px solid var(--color-ochre);
@@ -365,7 +365,7 @@
 .stepped-hero-card {
   position: relative;
   inline-size: 100%;
-  min-block-size: clamp(19.5rem, 48vh, 29rem);
+  min-block-size: 25rem;
   border-radius: 22px;
   background: linear-gradient(
     145deg,
@@ -385,7 +385,7 @@
   inset-inline-end: -1px;
   z-index: 3;
   inline-size: 48%;
-  block-size: 1.85rem;
+  block-size: 2rem;
   background-color: var(--color-umber);
   border-end-start-radius: 18px;
   border-inline-start: 1px solid rgba(174, 108, 55, 0.45);
@@ -405,11 +405,19 @@
   block-size: 100%;
   object-fit: cover;
   object-position: 50% 34%;
-  transition: transform 900ms var(--ease-atelier);
+  transform: scale(1.07);
+  transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 220ms;
 }
 
-.stepped-hero-card:hover .stepped-hero-img {
-  transform: scale(1.04);
+.philosophy-section.is-in-view .stepped-hero-img {
+  transform: scale(1);
+}
+
+.philosophy-section.is-in-view .stepped-hero-card:hover .stepped-hero-img {
+  transform: scale(1.045);
+  transition-delay: 0ms;
+  transition-duration: 780ms;
 }
 
 .stepped-hero-scrim {
@@ -424,14 +432,14 @@
   pointer-events: none;
 }
 
-/* Floating Craftsmanship & Details Pill Callouts (exact template accent) */
+/* Floating Craftsmanship & Details Pill Callouts */
 .craft-callout {
   position: absolute;
   z-index: 4;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding-block: 0.38rem;
+  padding-block: 0.4rem;
   padding-inline: 0.85rem;
   border-radius: 999px;
   background-color: rgba(245, 240, 232, 0.96);
@@ -442,6 +450,9 @@
   text-transform: uppercase;
   box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.5);
   white-space: nowrap;
+  opacity: 0;
+  transition: opacity 640ms ease,
+    transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .craft-callout-dot {
@@ -455,25 +466,38 @@
 .craft-callout--top {
   inset-block-start: 34%;
   inset-inline-start: 0.85rem;
+  transform: translate3d(-12px, 0, 0);
+  transition-delay: 460ms;
 }
 
 .craft-callout--bottom {
-  inset-block-end: 1.4rem;
+  inset-block-end: 1.5rem;
   inset-inline-start: 50%;
-  transform: translateX(-50%);
+  transform: translate3d(-50%, 12px, 0);
+  transition-delay: 540ms;
+}
+
+.philosophy-section.is-in-view .craft-callout--top {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.philosophy-section.is-in-view .craft-callout--bottom {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
 }
 
 /* Floating Circular "+" Accent Button */
 .craft-plus-btn {
   position: absolute;
-  inset-block-end: 1.65rem;
+  inset-block-end: 1.75rem;
   inset-inline-end: -0.95rem;
   z-index: 5;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 2.65rem;
-  block-size: 2.65rem;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
   border-radius: 999px;
   background-color: var(--color-turquoise);
   color: var(--color-umber);
@@ -506,7 +530,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: clamp(1.2rem, 2.2vh, 1.85rem);
+  gap: clamp(1.35rem, 2.6vh, 2rem);
 }
 
 @media (min-width: 720px) and (max-width: 1079px) {
@@ -523,12 +547,20 @@
     var(--color-ochre) 0%,
     rgba(174, 108, 55, 0.25) 100%
   );
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 960ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 420ms;
+}
+
+.philosophy-section.is-in-view .philosophy-divider {
+  transform: scaleX(1);
 }
 
 .philosophy-closing {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(1.28rem, 2vw, 1.9rem);
+  font-size: clamp(1.35rem, 2.1vw, 1.95rem);
   font-weight: 600;
   line-height: 1.28;
   letter-spacing: -0.015em;
@@ -542,14 +574,14 @@
   justify-content: center;
   vertical-align: middle;
   margin-inline: 0.35rem;
-  inline-size: 2rem;
-  block-size: 2rem;
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
   border-radius: 999px;
   background-color: rgba(174, 108, 55, 0.22);
   border: 1px solid var(--color-ochre);
   color: var(--color-turquoise);
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 400;
 }
 
@@ -557,7 +589,7 @@
   color: var(--color-ochre);
 }
 
-/* Pill CTA + Circular Arrow Accent Badge (exact template pairing) */
+/* Pill CTA + Circular Arrow Accent Badge */
 .philosophy-cta-pair {
   display: inline-flex;
   align-items: center;
@@ -569,8 +601,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding-block: 0.88rem;
-  padding-inline: 1.95rem;
+  padding-block: 0.92rem;
+  padding-inline: 2rem;
   border-radius: 999px;
   background-color: var(--color-ochre);
   color: var(--color-umber);
@@ -600,8 +632,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 2.85rem;
-  block-size: 2.85rem;
+  inline-size: 2.95rem;
+  block-size: 2.95rem;
   border-radius: 999px;
   background-color: var(--color-turquoise);
   color: var(--color-umber);
@@ -626,26 +658,25 @@
    Reduced Motion Safeguards
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .philosophy-section {
-    block-size: auto;
-  }
-
-  .philosophy-window-track {
-    position: relative;
-    inset: auto;
-    animation: none;
+  .philosophy-intro,
+  .philosophy-heading-inner,
+  .philosophy-col-left,
+  .philosophy-col-center,
+  .philosophy-col-right,
+  .stepped-mini-media img,
+  .stepped-hero-img,
+  .craft-callout,
+  .philosophy-divider {
+    opacity: 1;
     transform: none;
+    transition: none;
   }
 
-  .philosophy-static-stage {
-    position: relative;
-    inset: auto;
-    block-size: auto;
-    padding-block: clamp(3.25rem, 6vh, 5rem);
+  .craft-callout--bottom {
+    transform: translateX(-50%);
   }
 
   .stepped-mini-card,
-  .stepped-hero-img,
   .craft-plus-btn,
   .philosophy-cta-orb {
     transition: none;

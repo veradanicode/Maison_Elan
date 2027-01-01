@@ -24,8 +24,17 @@ export default function Header({
   const searchInputRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 24);
-    handleScroll();
+    let wasScrolled = window.scrollY > 24;
+    setIsScrolled(wasScrolled);
+
+    const handleScroll = () => {
+      const next = window.scrollY > 24;
+      if (next !== wasScrolled) {
+        wasScrolled = next;
+        setIsScrolled(next);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);

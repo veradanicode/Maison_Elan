@@ -10,6 +10,8 @@
   color: var(--color-ivory);
   border-block-start: 1px solid rgba(174, 108, 55, 0.45);
   padding-block: clamp(3.75rem, 6.5vw, 5.5rem) clamp(2rem, 3.5vw, 2.75rem);
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 28rem;
 }
 
 .footer-container {

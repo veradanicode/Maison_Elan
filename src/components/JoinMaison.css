@@ -9,10 +9,11 @@
   background-color: var(--color-ivory);
   color: var(--color-umber);
   padding-block: clamp(4.25rem, 8vw, 7rem);
-  border-block-start: 1px solid rgba(174, 108, 55, 0.45);
-  box-shadow: 0 -24px 48px -18px rgba(0, 0, 0, 0.46);
+  border-block-start: 1px solid rgba(174, 108, 55, 0.4);
   scroll-margin-block-start: var(--header-height);
   overflow-x: clip;
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 38rem;
 }
 
 .join-container {
@@ -64,7 +65,6 @@
   cursor: pointer;
   box-shadow: 0 20px 44px -18px rgba(43, 26, 18, 0.42);
   transform-origin: center 75%;
-  will-change: transform;
   /* Spring overshoot curve matching #9 Card stack hover in hh.mp4 */
   transition: transform 840ms cubic-bezier(0.34, 1.48, 0.64, 1),
     box-shadow 420ms var(--ease-atelier),
@@ -129,7 +129,6 @@
 /* Subtle extra lift when hovering an individual fanned card on pointer devices */
 @media (hover: hover) and (min-width: 521px) {
   .card-stack-stage.is-fanned .stack-card:hover {
-    border-color: var(--color-turquoise);
     z-index: 5;
   }
 
