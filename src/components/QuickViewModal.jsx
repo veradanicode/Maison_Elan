@@ -151,11 +151,8 @@ export default function QuickViewModal({
 
           <div className="quickview-details">
             <span className="quickview-eyebrow">
-              <span className="quickview-dot" aria-hidden="true" />
-              <span>
-                {product.category}
-                {product.badge ? ` · ${product.badge}` : ''}
-              </span>
+              {product.category}
+              {product.badge ? ` · ${product.badge}` : ''}
             </span>
 
             <h2 id="quickview-title" className="quickview-title">
