@@ -138,13 +138,13 @@
 .xbrand-rise {
   opacity: 0;
   transform: translate3d(0, 118%, 0);
-  transition: transform 860ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 460ms ease;
 }
 
 .philosophy-section.is-in-view .xbrand-rise {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  transition: transform 860ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 460ms ease;
 }
 
 .xbrand-statement {
@@ -162,13 +162,13 @@
 .xbrand-rise-soft {
   opacity: 0;
   transform: translate3d(0, 28px, 0);
-  transition: transform 920ms cubic-bezier(0.16, 1, 0.3, 1) 110ms,
-    opacity 560ms ease 110ms;
 }
 
 .philosophy-section.is-in-view .xbrand-rise-soft {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  transition: transform 920ms cubic-bezier(0.16, 1, 0.3, 1) 110ms,
+    opacity 560ms ease 110ms;
 }
 
 /* Right Floating Smoked-Umber Mini Showcase Card (01 + < >) */
@@ -202,13 +202,13 @@
   align-items: stretch;
   opacity: 0;
   transform: translate3d(0, 32px, 0);
-  transition: transform 940ms cubic-bezier(0.16, 1, 0.3, 1) 220ms,
-    opacity 600ms ease 220ms;
 }
 
 .philosophy-section.is-in-view .xbrand-mini-card {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  transition: transform 940ms cubic-bezier(0.16, 1, 0.3, 1) 220ms,
+    opacity 600ms ease 220ms;
 }
 
 .xbrand-mini-thumb {
@@ -362,13 +362,13 @@
   white-space: nowrap;
   opacity: 0;
   transform: translate3d(0, 118%, 0);
-  transition: transform 960ms cubic-bezier(0.16, 1, 0.3, 1) 180ms,
-    opacity 520ms ease 180ms;
 }
 
 .philosophy-section.is-in-view .xbrand-watermark {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  transition: transform 960ms cubic-bezier(0.16, 1, 0.3, 1) 180ms,
+    opacity 520ms ease 180ms;
 }
 
 @media (max-width: 720px) {

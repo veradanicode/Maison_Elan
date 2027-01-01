@@ -25,17 +25,16 @@ export default function FeaturedProducts({
   const [isHeadingVisible, setIsHeadingVisible] = useState(false);
   const [revealWave, setRevealWave] = useState(0);
 
-  // Initial scroll-triggered skeleton loader -> staggered card reveal
+  // Initial skeleton loader once + replayable heading reveal whenever scrolling back in
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || hasLoadedOnceRef.current) return undefined;
+    if (!el) return undefined;
 
     let timerId;
 
-    const finishLoading = () => {
+    const triggerInitialLoad = () => {
       if (hasLoadedOnceRef.current) return;
       hasLoadedOnceRef.current = true;
-      setIsHeadingVisible(true);
       timerId = window.setTimeout(() => {
         setIsLoading(false);
         setRevealWave((w) => w + 1);
@@ -43,18 +42,21 @@ export default function FeaturedProducts({
     };
 
     if (typeof IntersectionObserver === 'undefined') {
-      finishLoading();
+      setIsHeadingVisible(true);
+      triggerInitialLoad();
       return () => window.clearTimeout(timerId);
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          finishLoading();
-          observer.disconnect();
+        const entry = entries.at(-1);
+        if (!entry) return;
+        setIsHeadingVisible(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          triggerInitialLoad();
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+      { threshold: 0.04 }
     );
 
     observer.observe(el);

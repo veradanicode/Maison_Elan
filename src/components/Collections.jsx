@@ -20,12 +20,11 @@ export default function Collections({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setIsInView(true);
-          observer.disconnect();
-        }
+        const entry = entries.at(-1);
+        if (!entry) return;
+        setIsInView(entry.isIntersecting);
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.1 }
+      { threshold: 0.06 }
     );
 
     observer.observe(el);

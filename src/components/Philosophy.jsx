@@ -59,12 +59,11 @@ export default function Philosophy({ onExploreCollection }) {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setIsInView(true);
-          observer.disconnect();
-        }
+        const entry = entries.at(-1);
+        if (!entry) return;
+        setIsInView(entry.isIntersecting);
       },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.12 }
+      { threshold: 0.08 }
     );
 
     observer.observe(el);

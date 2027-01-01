@@ -34,11 +34,9 @@ export default function JoinMaison({ featuredBest, onQuickView }) {
         const entry = entries.at(-1);
         if (!entry) return;
         setIsFanned(entry.isIntersecting);
-        if (entry.isIntersecting) {
-          setHasTextRevealed(true);
-        }
+        setHasTextRevealed(entry.isIntersecting);
       },
-      { threshold: 0.25 }
+      { threshold: 0.16 }
     );
 
     observer.observe(el);

@@ -16,12 +16,11 @@ export default function Footer({ onNavigateSection, onSelectCollection }) {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setIsInView(true);
-          observer.disconnect();
-        }
+        const entry = entries.at(-1);
+        if (!entry) return;
+        setIsInView(entry.isIntersecting);
       },
-      { threshold: 0.12 }
+      { threshold: 0.06 }
     );
 
     observer.observe(el);
