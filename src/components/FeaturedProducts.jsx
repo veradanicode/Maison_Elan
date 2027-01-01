@@ -4,7 +4,8 @@ import ProductCardSkeleton from './ProductCardSkeleton';
 import './FeaturedProducts.css';
 
 const SKELETON_COUNT = 18;
-const INITIAL_SKELETON_MS = 780;
+const INITIAL_SKELETON_MS = 850;
+const FILTER_SKELETON_MS = 360;
 
 export default function FeaturedProducts({
   products,
@@ -19,9 +20,12 @@ export default function FeaturedProducts({
 }) {
   const sectionRef = useRef(null);
   const hasLoadedOnceRef = useRef(false);
+  const prevCollectionRef = useRef(activeCollectionName);
   const [isLoading, setIsLoading] = useState(true);
   const [isHeadingVisible, setIsHeadingVisible] = useState(false);
+  const [revealWave, setRevealWave] = useState(0);
 
+  // Initial scroll-triggered skeleton loader -> staggered card reveal
   useEffect(() => {
     const el = sectionRef.current;
     if (!el || hasLoadedOnceRef.current) return undefined;
@@ -34,6 +38,7 @@ export default function FeaturedProducts({
       setIsHeadingVisible(true);
       timerId = window.setTimeout(() => {
         setIsLoading(false);
+        setRevealWave((w) => w + 1);
       }, INITIAL_SKELETON_MS);
     };
 
@@ -59,6 +64,33 @@ export default function FeaturedProducts({
       window.clearTimeout(timerId);
     };
   }, []);
+
+  // Brief skeleton shimmer -> smooth card wave whenever switching collections
+  useEffect(() => {
+    if (!hasLoadedOnceRef.current) {
+      prevCollectionRef.current = activeCollectionName;
+      return undefined;
+    }
+
+    if (prevCollectionRef.current === activeCollectionName) {
+      return undefined;
+    }
+
+    prevCollectionRef.current = activeCollectionName;
+    setIsLoading(true);
+
+    const timerId = window.setTimeout(() => {
+      setIsLoading(false);
+      setRevealWave((w) => w + 1);
+    }, FILTER_SKELETON_MS);
+
+    return () => window.clearTimeout(timerId);
+  }, [activeCollectionName]);
+
+  const skeletonCount =
+    activeCollectionName && products.length > 0
+      ? Math.min(products.length, SKELETON_COUNT)
+      : SKELETON_COUNT;
 
   return (
     <section
@@ -109,7 +141,7 @@ export default function FeaturedProducts({
             role="status"
             aria-label="Loading featured products"
           >
-            {Array.from({ length: SKELETON_COUNT }, (_, idx) => (
+            {Array.from({ length: skeletonCount }, (_, idx) => (
               <ProductCardSkeleton key={idx} />
             ))}
           </div>
@@ -125,11 +157,12 @@ export default function FeaturedProducts({
             </button>
           </div>
         ) : (
-          <div className="featured-grid">
-            {products.map((product) => (
+          <div className="featured-grid" key={revealWave}>
+            {products.map((product, idx) => (
               <ProductCard
                 key={product.id}
                 product={product}
+                revealIndex={idx}
                 isWishlisted={wishlistIds.includes(product.id)}
                 onToggleWishlist={onToggleWishlist}
                 onAddToBag={onAddToBag}

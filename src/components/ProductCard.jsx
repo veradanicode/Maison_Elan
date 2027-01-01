@@ -4,6 +4,7 @@ import './ProductCard.css';
 
 export default function ProductCard({
   product,
+  revealIndex = 0,
   isWishlisted,
   onToggleWishlist,
   onAddToBag,
@@ -31,8 +32,16 @@ export default function ProductCard({
     window.setTimeout(() => setJustAdded(false), 1500);
   }
 
+  // Diagonal wave delay across the 6-column grid after skeleton loader clears
+  const revealDelayMs =
+    (revealIndex % 6) * 45 + Math.floor(revealIndex / 6) * 55;
+
   return (
-    <article className="product-card" aria-label={product.name}>
+    <article
+      className="product-card product-card--reveal"
+      style={{ '--reveal-delay': `${revealDelayMs}ms` }}
+      aria-label={product.name}
+    >
       <div className="product-media">
         {!isImageLoaded && (
           <div className="product-media-loader" aria-hidden="true">
